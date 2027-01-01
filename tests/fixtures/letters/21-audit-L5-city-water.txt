@@ -1,0 +1,8 @@
+CITY WATER DEPARTMENT
+Bill date 12/20/2026
+Previous balance $88.10
+Payment received - thank you -$88.10
+Current charges $41.75
+Total amount due $41.75
+Due 1/12/27
+Autopay is ON. Your bank account will be charged on the due date. No payment is needed from you.

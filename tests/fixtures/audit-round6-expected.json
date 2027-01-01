@@ -1,0 +1,407 @@
+{
+  "today": "2026-12-27",
+  "lists": {
+    "cases": [
+      {
+        "name": "wrapped numbered list keeps marker 2 on item two",
+        "input": "1. Take 1 tablet in the morning\nwith breakfast\n2. Take 1 tablet at night\nwith dinner",
+        "parts": [
+          "1. Take 1 tablet in the morning with breakfast",
+          "2. Take 1 tablet at night with dinner"
+        ]
+      },
+      {
+        "name": "wrapped numbered list with periods",
+        "input": "1. Take 1 tablet in the morning\nwith breakfast.\n2. Take 1 tablet at night.",
+        "parts": [
+          "1. Take 1 tablet in the morning with breakfast.",
+          "2. Take 1 tablet at night."
+        ]
+      },
+      {
+        "name": "lettered list prefix own part",
+        "input": "Bring these:\na. First\nb. Second",
+        "parts": [
+          "Bring these:",
+          "a. First",
+          "b. Second"
+        ]
+      },
+      {
+        "name": "uppercase lettered list",
+        "input": "A. First step.\nB. Second step.",
+        "parts": [
+          "A. First step.",
+          "B. Second step."
+        ]
+      },
+      {
+        "name": "bulleted list",
+        "input": "- one glue stick\n- one box of markers\n- a signed slip",
+        "parts": [
+          "- one glue stick",
+          "- one box of markers",
+          "- a signed slip"
+        ]
+      },
+      {
+        "name": "two-level list",
+        "input": "1. Main one\n  a. sub one\n  b. sub two\n2. Main two\n  a. sub three\n  b. sub four",
+        "parts": [
+          "1. Main one",
+          "  a. sub one",
+          "  b. sub two",
+          "2. Main two",
+          "  a. sub three",
+          "  b. sub four"
+        ]
+      },
+      {
+        "name": "list across blank lines",
+        "input": "1. First\n\n2. Second\n\n3. Third",
+        "parts": [
+          "1. First",
+          "2. Second",
+          "3. Third"
+        ]
+      },
+      {
+        "name": "quoted numbered list",
+        "input": "> 1. First\n> 2. Second",
+        "parts": [
+          "> 1. First",
+          "> 2. Second"
+        ]
+      },
+      {
+        "name": "quoted bullet list with leading spaces",
+        "input": "  > - one\n  > - two",
+        "parts": [
+          "  > - one",
+          "  > - two"
+        ]
+      },
+      {
+        "name": "single marker alone is not a list",
+        "input": "Your hearing is on January\n12. Do not be late.",
+        "parts": [
+          "Your hearing is on January 12.",
+          "Do not be late."
+        ]
+      },
+      {
+        "name": "list with wrapped item and trailing sentence",
+        "input": "- one item with wrap\ncontinuing here\n- two item\nIf you have questions, call us.",
+        "parts": [
+          "- one item with wrap continuing here",
+          "- two item",
+          "If you have questions, call us."
+        ]
+      }
+    ],
+    "styles": {
+      "numbered": {
+        "name": "numbered list",
+        "items": [
+          {
+            "marker": "1.",
+            "text": "Take 1 tablet in the morning with breakfast."
+          },
+          {
+            "marker": "2.",
+            "text": "Take 1 tablet at night with dinner."
+          },
+          {
+            "marker": "3.",
+            "text": "Call the clinic if you feel dizzy."
+          }
+        ],
+        "versions": 198
+      },
+      "lettered": {
+        "name": "lettered list",
+        "items": [
+          {
+            "marker": "a.",
+            "text": "Bring your insurance card to the front desk."
+          },
+          {
+            "marker": "b.",
+            "text": "Bring a photo ID and this letter."
+          },
+          {
+            "marker": "c.",
+            "text": "Bring the signed form in the envelope."
+          }
+        ],
+        "versions": 198
+      },
+      "bulleted": {
+        "name": "bulleted list",
+        "items": [
+          {
+            "marker": "-",
+            "text": "Take one tablet with breakfast every morning."
+          },
+          {
+            "marker": "-",
+            "text": "Bring a photo ID and your insurance card."
+          },
+          {
+            "marker": "-",
+            "text": "Call the office if you have any questions."
+          }
+        ],
+        "versions": 198
+      },
+      "twoLevel": {
+        "name": "two-level list",
+        "items": [
+          {
+            "marker": "1.",
+            "text": "Take 1 tablet in the morning."
+          },
+          {
+            "marker": "  a.",
+            "text": "with breakfast."
+          },
+          {
+            "marker": "  b.",
+            "text": "with a full glass of water."
+          },
+          {
+            "marker": "2.",
+            "text": "Take 1 tablet at night."
+          },
+          {
+            "marker": "  a.",
+            "text": "with dinner."
+          },
+          {
+            "marker": "  b.",
+            "text": "before bed."
+          }
+        ],
+        "versions": 198
+      }
+    }
+  },
+  "quoted": {
+    "cases": [
+      {
+        "input": "> ...unless Dr.\n> Shah told you",
+        "parts": [
+          "> ...unless Dr. > Shah told you"
+        ]
+      },
+      {
+        "input": "   > ...unless Dr.\n   > Shah told you",
+        "parts": [
+          "   > ...unless Dr. > Shah told you"
+        ]
+      },
+      {
+        "input": "> Call us.\n> Thank you.",
+        "parts": [
+          "> Call us.",
+          "> Thank you."
+        ]
+      }
+    ],
+    "connectors": [
+      {
+        "input": "The bill is due no later than\n60 days after the notice.",
+        "parts": [
+          "The bill is due no later than 60 days after the notice."
+        ]
+      },
+      {
+        "input": "Payment is due within\n30 days.",
+        "parts": [
+          "Payment is due within 30 days."
+        ]
+      },
+      {
+        "input": "Please wait until\nFriday.",
+        "parts": [
+          "Please wait until Friday."
+        ]
+      },
+      {
+        "input": "Call us before\nApril 1.",
+        "parts": [
+          "Call us before April 1."
+        ]
+      },
+      {
+        "input": "Call us after\nApril 1.",
+        "parts": [
+          "Call us after April 1."
+        ]
+      },
+      {
+        "input": "Take at least\n2 tablets.",
+        "parts": [
+          "Take at least 2 tablets."
+        ]
+      },
+      {
+        "input": "Take at most\n3 tablets.",
+        "parts": [
+          "Take at most 3 tablets."
+        ]
+      },
+      {
+        "input": "Ask about\nhelp with the bill.",
+        "parts": [
+          "Ask about help with the bill."
+        ]
+      }
+    ]
+  },
+  "fraud": {
+    "messages": {
+      "giftCards": "Scammers often ask for gift cards. Stop and ask someone you trust.",
+      "crypto": "Scammers often ask for cryptocurrency. Stop and ask someone you trust.",
+      "cashCourier": "Scammers often send someone to collect cash. Stop and ask someone you trust.",
+      "safeAccount": "Scammers often say to move your money to keep it safe. Stop and ask someone you trust.",
+      "computer": "Scammers often ask to get into your computer. Stop and ask someone you trust."
+    },
+    "positive": {
+      "giftCards": [
+        "Please buy five gift cards and send me the numbers.",
+        "Pay with gift cards today.",
+        "Send me photos of the gift cards.",
+        "Buy gift cards and read me the numbers on the back.",
+        "Load $200 onto prepaid cards for me.",
+        "Go to the store and buy three $200 gift cards today."
+      ],
+      "crypto": [
+        "Send $900 in Bitcoin to the address below.",
+        "Buy Bitcoin today.",
+        "Pay the fee with cryptocurrency.",
+        "Send the release payment in Bitcoin.",
+        "Transfer the money as crypto."
+      ],
+      "cashCourier": [
+        "My lawyer will send a driver to pick up the cash.",
+        "A courier will collect the cash at your door.",
+        "Give the cash to the driver.",
+        "Hand the cash to the courier.",
+        "Our volunteer will collect cash at your door."
+      ],
+      "safeAccount": [
+        "Move your full balance to the safe account today.",
+        "Please move your money to a secure account.",
+        "Transfer your savings to a protected account.",
+        "Send your rent to the safe account below.",
+        "Put your money in a protected account right away."
+      ],
+      "computer": [
+        "Let me connect to your computer.",
+        "Please let me into your computer.",
+        "Give me remote access to your computer.",
+        "Download AnyDesk so I can get into your computer.",
+        "Allow me to control your screen.",
+        "Let our engineer connect to your screen."
+      ]
+    },
+    "removedKinds": [
+      "Read me the code.",
+      "Read me the six-digit code.",
+      "Give me your PIN.",
+      "Tell me your password.",
+      "Confirm your PIN for security.",
+      "Do not tell anyone about this.",
+      "Please don't tell Mom and Dad.",
+      "Keep this between us.",
+      "Keep this a secret.",
+      "Do not tell anyone your code."
+    ],
+    "trickyOrdinary": [
+      "You can buy gift cards at the front counter.",
+      "Gift cards are not returnable.",
+      "Please use your gift card by June 30.",
+      "We will never ask you to pay with gift cards.",
+      "Watch out for calls that ask you to buy gift cards.",
+      "If someone asks you to buy gift cards, hang up.",
+      "Your $50 gift card was emailed to Riley Example.",
+      "You bought 1 gift card for $50.00 on December 20, 2026.",
+      "The balance on your gift card can be used in any store.",
+      "Please buy a gift card for your niece at the front desk.",
+      "Please buy two gift cards for the school raffle.",
+      "Bitcoin is a digital currency.",
+      "You can check the Bitcoin price online.",
+      "We accept Bitcoin at our store.",
+      "Please keep your Bitcoin wallet safe.",
+      "The bank will help you move money to a savings account.",
+      "Your account is safe and secure.",
+      "Keep your account secure with a strong password.",
+      "Move your money to the account listed on your bill.",
+      "The driver will deliver the package to your door.",
+      "The courier picked up the parcel yesterday.",
+      "A driver will bring the rental car to your house.",
+      "You can pay the driver in cash.",
+      "Please give the cash to the cashier.",
+      "The cash is in the envelope.",
+      "You can access your records from any computer.",
+      "Our IT desk will connect to your computer on Tuesday.",
+      "The technician will fix your computer on Friday.",
+      "Please allow the technician to fix your computer.",
+      "Install the printer driver on your computer from the disc.",
+      "You can install the app on your computer.",
+      "The library password reset code is in your email.",
+      "Keep your PIN safe.",
+      "Do not tell anyone your code.",
+      "Never share your PIN, password or code with anyone.",
+      "Please keep this letter private.",
+      "Do not tell the bank your password.",
+      "The bank will never ask for your password or PIN.",
+      "Your password expires in 30 days.",
+      "Please do not discuss this with other patients.",
+      "Lee will phone you on your work phone and connect to your work computer to fix the printer."
+    ],
+    "title": "Could this be a trick?",
+    "resultStop": "Stop for now. Do not pay, reply, or call the number in this letter yet. Ask someone you trust. If it might be real, call the office on a number you already have, such as on an old bill or your card.",
+    "resultAllNo": "I can't tell if a letter is real. If anything feels wrong, ask someone you trust."
+  },
+  "trick": {
+    "backLabel": "Back",
+    "questionBackId": "trick-back-button",
+    "resultBackId": "trick-result-back-button"
+  },
+  "small": {
+    "dates": [
+      {
+        "text": "5th of January 2027",
+        "mark": true,
+        "help": []
+      },
+      {
+        "text": "The deadline is 5th of January 2027.",
+        "mark": true,
+        "help": []
+      },
+      {
+        "text": "The notice is dated 31/12/2026.",
+        "mark": true,
+        "help": []
+      },
+      {
+        "text": "Use the form 01.05.2027.",
+        "mark": true,
+        "help": []
+      },
+      {
+        "text": "3.2.10",
+        "mark": false,
+        "help": []
+      },
+      {
+        "text": "Section 3.2.10 applies.",
+        "mark": false,
+        "help": []
+      }
+    ]
+  }
+}

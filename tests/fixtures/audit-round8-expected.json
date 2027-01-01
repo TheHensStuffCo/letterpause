@@ -1,0 +1,231 @@
+{
+  "blankLine": [
+    {
+      "name": "blank line after to then a new sentence",
+      "input": "Please give this note to\n\nTake a seat outside.",
+      "parts": [
+        "Please give this note to",
+        "Take a seat outside."
+      ]
+    },
+    {
+      "name": "no blank line after to then a new sentence",
+      "input": "Please give this note to\nTake a seat outside.",
+      "parts": [
+        "Please give this note to Take a seat outside."
+      ]
+    },
+    {
+      "name": "blank line after to then a new list",
+      "input": "Please give this note to\n\n1. Bring your insurance card.\n2. Bring a photo ID.",
+      "parts": [
+        "Please give this note to",
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID."
+      ]
+    },
+    {
+      "name": "no blank line after to then a new list",
+      "input": "Please give this note to\n1. Bring your insurance card.\n2. Bring a photo ID.",
+      "parts": [
+        "Please give this note to",
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID."
+      ]
+    },
+    {
+      "name": "blank line after on then a new sentence",
+      "input": "Please write the date on\n\nTake a seat outside.",
+      "parts": [
+        "Please write the date on",
+        "Take a seat outside."
+      ]
+    },
+    {
+      "name": "no blank line after on then a new sentence",
+      "input": "Please write the date on\nTake a seat outside.",
+      "parts": [
+        "Please write the date on Take a seat outside."
+      ]
+    },
+    {
+      "name": "blank line after on then a new list",
+      "input": "Please write the date on\n\n1. Bring your insurance card.\n2. Bring a photo ID.",
+      "parts": [
+        "Please write the date on",
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID."
+      ]
+    },
+    {
+      "name": "no blank line after on then a new list",
+      "input": "Please write the date on\n1. Bring your insurance card.\n2. Bring a photo ID.",
+      "parts": [
+        "Please write the date on",
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID."
+      ]
+    },
+    {
+      "name": "blank line after before then a new sentence",
+      "input": "Please come home before\n\nTake a seat outside.",
+      "parts": [
+        "Please come home before",
+        "Take a seat outside."
+      ]
+    },
+    {
+      "name": "no blank line after before then a new sentence",
+      "input": "Please come home before\nTake a seat outside.",
+      "parts": [
+        "Please come home before Take a seat outside."
+      ]
+    },
+    {
+      "name": "blank line after before then a new list",
+      "input": "Please come home before\n\n1. Bring your insurance card.\n2. Bring a photo ID.",
+      "parts": [
+        "Please come home before",
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID."
+      ]
+    },
+    {
+      "name": "no blank line after before then a new list",
+      "input": "Please come home before\n1. Bring your insurance card.\n2. Bring a photo ID.",
+      "parts": [
+        "Please come home before",
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID."
+      ]
+    },
+    {
+      "name": "blank line after until then a new sentence",
+      "input": "Please wait quietly until\n\nTake a seat outside.",
+      "parts": [
+        "Please wait quietly until",
+        "Take a seat outside."
+      ]
+    },
+    {
+      "name": "no blank line after until then a new sentence",
+      "input": "Please wait quietly until\nTake a seat outside.",
+      "parts": [
+        "Please wait quietly until Take a seat outside."
+      ]
+    },
+    {
+      "name": "blank line after until then a new list",
+      "input": "Please wait quietly until\n\n1. Bring your insurance card.\n2. Bring a photo ID.",
+      "parts": [
+        "Please wait quietly until",
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID."
+      ]
+    },
+    {
+      "name": "no blank line after until then a new list",
+      "input": "Please wait quietly until\n1. Bring your insurance card.\n2. Bring a photo ID.",
+      "parts": [
+        "Please wait quietly until",
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID."
+      ]
+    },
+    {
+      "name": "blank line after for then a new sentence",
+      "input": "Please ask at the desk for\n\nTake a seat outside.",
+      "parts": [
+        "Please ask at the desk for",
+        "Take a seat outside."
+      ]
+    },
+    {
+      "name": "no blank line after for then a new sentence",
+      "input": "Please ask at the desk for\nTake a seat outside.",
+      "parts": [
+        "Please ask at the desk for Take a seat outside."
+      ]
+    },
+    {
+      "name": "blank line after for then a new list",
+      "input": "Please ask at the desk for\n\n1. Bring your insurance card.\n2. Bring a photo ID.",
+      "parts": [
+        "Please ask at the desk for",
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID."
+      ]
+    },
+    {
+      "name": "no blank line after for then a new list",
+      "input": "Please ask at the desk for\n1. Bring your insurance card.\n2. Bring a photo ID.",
+      "parts": [
+        "Please ask at the desk for",
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID."
+      ]
+    },
+    {
+      "name": "two list items ending in to then a blank line and a paragraph",
+      "input": "- Take 1 iron pill at bedtime.\n- Do not stop your aspirin unless Dr. Lin tells you to\n\nTake 1 iron pill at bedtime.",
+      "parts": [
+        "- Take 1 iron pill at bedtime.",
+        "- Do not stop your aspirin unless Dr. Lin tells you to",
+        "Take 1 iron pill at bedtime."
+      ]
+    },
+    {
+      "name": "blank line before a small letter joins when the line before has no sentence end",
+      "input": "Please call us\n\nask for the front office.",
+      "parts": [
+        "Please call us ask for the front office."
+      ]
+    },
+    {
+      "name": "blank line before a small letter splits when the line before ends a sentence",
+      "input": "Please wait outside.\n\nask at the desk.",
+      "parts": [
+        "Please wait outside.",
+        "ask at the desk."
+      ]
+    }
+  ],
+  "blankEveryLine": [
+    {
+      "name": "letter with a blank line between every line keeps its current joining rules",
+      "input": "Please give this note to\n\nTake a seat outside.\n\ntake a pen with you\n\nCall us if you have questions.",
+      "parts": [
+        "Please give this note to Take a seat outside.",
+        "take a pen with you Call us if you have questions."
+      ]
+    }
+  ],
+  "fraud": {
+    "giftCardsMessage": "Scammers often ask for gift cards. Stop and ask someone you trust.",
+    "positives": [
+      "Pay the fine with Google Play cards today",
+      "Send Steam cards to me.",
+      "Buy a Visa gift card and send me the numbers.",
+      "Pay with Mastercard gift cards today.",
+      "Buy Mastercard cards today as a gift.",
+      "Buy Amazon gift cards and send me the numbers.",
+      "Send Apple gift cards to me.",
+      "Buy Apple cards and send me the numbers as a gift."
+    ],
+    "negatives": [
+      "Pay by phone with any Visa card",
+      "We accept Visa and Mastercard",
+      "Pay with Apple Pay",
+      "Pay with your Visa card",
+      "Pay with your Apple card",
+      "Buy Visa cards today.",
+      "Buy Mastercard cards today.",
+      "Buy Amazon cards today.",
+      "Buy Apple cards and send me the numbers.",
+      "Pay with Visa cards today.",
+      "Send Amazon cards to me.",
+      "Send Apple cards to me.",
+      "Please buy two gift cards for the school raffle."
+    ]
+  }
+}

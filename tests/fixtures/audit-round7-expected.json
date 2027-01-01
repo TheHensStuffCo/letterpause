@@ -1,0 +1,151 @@
+{
+  "today": "2026-12-27",
+  "letters": {
+    "twoBulletLists": {
+      "name": "two bulleted lists with ordinary sentences between them",
+      "input": "- Your insurance card\n- Your photo ID\nPlease bring both items to the front office.\nThe office is on Main Street.\nAfter the visit:\n- Schedule your next appointment.\n- Ask for a receipt.",
+      "parts": [
+        "- Your insurance card",
+        "- Your photo ID",
+        "Please bring both items to the front office.",
+        "The office is on Main Street.",
+        "After the visit:",
+        "- Schedule your next appointment.",
+        "- Ask for a receipt."
+      ],
+      "versions": 198,
+      "longestWords": 8
+    },
+    "twoNumberedLists": {
+      "name": "numbered list, a paragraph, then a second numbered list starting at 1",
+      "input": "1. Bring your insurance card.\n2. Bring a photo ID.\nThe office opens early.\nPlease arrive 15 minutes early.\n1. Check in at the front desk.\n2. Wait in the waiting room.",
+      "parts": [
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID.",
+        "The office opens early.",
+        "Please arrive 15 minutes early.",
+        "1. Check in at the front desk.",
+        "2. Wait in the waiting room."
+      ],
+      "versions": 198,
+      "longestWords": 7
+    },
+    "numberedSections": {
+      "name": "numbered sections with a five-sentence paragraph after section 2",
+      "input": "1. Your rent\nRent is due on January 1, 2027.\nPlease pay by check.\n2. Your deposit\nYour deposit is $700.\nIt is held by the landlord.\nYou will get it back after you move out.\nPlease keep this letter.\nCall us if you have questions.\n3. Your keys\nKeys are ready.",
+      "parts": [
+        "1. Your rent",
+        "Rent is due on January 1, 2027.",
+        "Please pay by check.",
+        "2. Your deposit",
+        "Your deposit is $700.",
+        "It is held by the landlord.",
+        "You will get it back after you move out.",
+        "Please keep this letter.",
+        "Call us if you have questions.",
+        "3. Your keys",
+        "Keys are ready."
+      ],
+      "versions": 198,
+      "longestWords": 9
+    },
+    "listThenParagraphNoBlank": {
+      "name": "list followed by a paragraph without a blank line",
+      "input": "- Your insurance card\n- Your photo ID\nPlease bring both items to the front office.",
+      "parts": [
+        "- Your insurance card",
+        "- Your photo ID",
+        "Please bring both items to the front office."
+      ],
+      "versions": 198,
+      "longestWords": 8
+    },
+    "listThenParagraphBlank": {
+      "name": "list followed by a paragraph with a blank line",
+      "input": "- Your insurance card\n- Your photo ID\n\nPlease bring both items to the front office.",
+      "parts": [
+        "- Your insurance card",
+        "- Your photo ID",
+        "Please bring both items to the front office."
+      ],
+      "versions": 198,
+      "longestWords": 8
+    },
+    "medicineSteps": {
+      "name": "medicine steps with two sentences in one step",
+      "input": "Medicine steps:\n1. Take 2 tablets. Do not crush them.\n2. Drink a full glass of water.\n3. Call us if you feel dizzy. Do not drive.",
+      "parts": [
+        "Medicine steps:",
+        "1. Take 2 tablets.",
+        "Do not crush them.",
+        "2. Drink a full glass of water.",
+        "3. Call us if you feel dizzy.",
+        "Do not drive."
+      ],
+      "versions": 198,
+      "longestWords": 7
+    }
+  },
+  "doubleSpaced": [
+    {
+      "input": "Pay $435.00 on or before\n\n01/05/2027",
+      "parts": [
+        "Pay $435.00 on or before",
+        "01/05/2027"
+      ]
+    },
+    {
+      "input": "The payment is due no later than\n\nJanuary 5, 2027.",
+      "parts": [
+        "The payment is due no later than",
+        "January 5, 2027."
+      ]
+    },
+    {
+      "input": "Please reply within\n\n30 days.",
+      "parts": [
+        "Please reply within",
+        "30 days."
+      ]
+    },
+    {
+      "input": "Please wait until\n\nFriday.",
+      "parts": [
+        "Please wait until",
+        "Friday."
+      ]
+    },
+    {
+      "input": "Call us after\n\nnoon.",
+      "parts": [
+        "Call us after noon."
+      ]
+    },
+    {
+      "input": "Ask about\n\nhelp with the bill.",
+      "parts": [
+        "Ask about help with the bill."
+      ]
+    }
+  ],
+  "fraud": {
+    "giftCardsMessage": "Scammers often ask for gift cards. Stop and ask someone you trust.",
+    "computerMessage": "Scammers often ask to get into your computer. Stop and ask someone you trust.",
+    "positives": [
+      "Pay the fine with Google Play cards today",
+      "Send Steam cards to me."
+    ],
+    "negatives": [
+      "Pay by phone with any Visa card",
+      "We accept Visa and Mastercard",
+      "Pay with Apple Pay",
+      "Pay with your Visa card",
+      "Pay with your Apple card",
+      "Buy Apple cards and send me the numbers.",
+      "Buy Amazon cards today.",
+      "Pay with Visa cards today.",
+      "Let our technician into your home to repair the TV screen",
+      "Please allow the technician to fix your computer."
+    ]
+  }
+}

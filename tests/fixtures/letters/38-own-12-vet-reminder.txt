@@ -1,0 +1,9 @@
+Cedar Grove Animal Hospital
+Appointment Reminder
+Patient: Biscuit (dog)
+Doctor: Dr. Maya Ortiz
+
+Biscuit’s dental cleaning is booked for Thursday, April 8, 2027 at 10:30 a.m.
+Please bring the signed consent form and arrive 10 minutes early.
+Do not give food after midnight on April 8, 2027.
+Call 555-0177 to reschedule or cancel.

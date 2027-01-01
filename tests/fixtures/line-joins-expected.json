@@ -1,0 +1,285 @@
+{
+  "today": "2026-12-31",
+  "source": "line-joins-2-letters.js",
+  "letters": [
+    {
+      "id": 1,
+      "name": "Word sub-bullets, dot main bullet",
+      "gap": "A",
+      "text": "Getting ready for your eye surgery\r\n·\tPack a small bag\r\no\ta clean shirt\r\no\tthe drops we gave you\r\n·\tDo not drive home by yourself\r\n·\tLeave rings at home\r\nCome to Door 4",
+      "html": "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:w=\"urn:schemas-microsoft-com:office:word\"><head><meta name=Generator content=\"Microsoft Word 15\"><style><!-- /* Font Definitions */ @font-face {font-family:Symbol;} p.MsoNormal {margin:0in;} --></style></head><body lang=EN-US style='word-wrap:break-word'><!--StartFragment--><p class=MsoNormal><span style='font-size:12.0pt'>Getting ready for your eye surgery<o:p></o:p></span></p><p class=MsoListParagraphCxSpMiddle style='margin-left:0.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>Pack a small bag<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:1in;text-indent:-.25in;mso-list:l0 level2 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>o<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>a clean shirt<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:1in;text-indent:-.25in;mso-list:l0 level2 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>o<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>the drops we gave you<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:0.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>Do not drive home by yourself<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:0.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>Leave rings at home<o:p></o:p></p><p class=MsoNormal><span style='font-size:12.0pt'>Come to Door 4<o:p></o:p></span></p><!--EndFragment--></body></html>",
+      "expectedParts": [
+        "Getting ready for your eye surgery",
+        "· Pack a small bag",
+        "o a clean shirt",
+        "o the drops we gave you",
+        "· Do not drive home by yourself",
+        "· Leave rings at home",
+        "Come to Door 4"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Word sub-bullets, round main bullet",
+      "gap": "A",
+      "text": "Getting ready for your eye surgery\r\n•\tPack a small bag\r\no\ta clean shirt\r\no\tthe drops we gave you\r\n•\tDo not drive home by yourself\r\n•\tLeave rings at home\r\nCome to Door 4",
+      "html": "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:w=\"urn:schemas-microsoft-com:office:word\"><head><meta name=Generator content=\"Microsoft Word 15\"><style><!-- /* Font Definitions */ @font-face {font-family:Symbol;} p.MsoNormal {margin:0in;} --></style></head><body lang=EN-US style='word-wrap:break-word'><!--StartFragment--><p class=MsoNormal><span style='font-size:12.0pt'>Getting ready for your eye surgery<o:p></o:p></span></p><p class=MsoListParagraphCxSpMiddle style='margin-left:0.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>•<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>Pack a small bag<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:1in;text-indent:-.25in;mso-list:l0 level2 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>o<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>a clean shirt<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:1in;text-indent:-.25in;mso-list:l0 level2 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>o<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>the drops we gave you<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:0.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>•<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>Do not drive home by yourself<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:0.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>•<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>Leave rings at home<o:p></o:p></p><p class=MsoNormal><span style='font-size:12.0pt'>Come to Door 4<o:p></o:p></span></p><!--EndFragment--></body></html>",
+      "expectedParts": [
+        "Getting ready for your eye surgery",
+        "• Pack a small bag",
+        "o a clean shirt",
+        "o the drops we gave you",
+        "• Do not drive home by yourself",
+        "• Leave rings at home",
+        "Come to Door 4"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Word third level, section sign",
+      "gap": "A",
+      "text": "Your new phone plan\r\n·\tWhat you pay\r\no\tEvery month\r\n§\t$25 for calls\r\n§\t$10 for data\r\no\tOne time only\r\nDo not send cash to\r\nAsk for Lee at the desk",
+      "html": "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:w=\"urn:schemas-microsoft-com:office:word\"><head><meta name=Generator content=\"Microsoft Word 15\"><style><!-- /* Font Definitions */ @font-face {font-family:Symbol;} p.MsoNormal {margin:0in;} --></style></head><body lang=EN-US style='word-wrap:break-word'><!--StartFragment--><p class=MsoNormal><span style='font-size:12.0pt'>Your new phone plan<o:p></o:p></span></p><p class=MsoListParagraphCxSpMiddle style='margin-left:0.5in;text-indent:-.25in;mso-list:l0 level1 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>·<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>What you pay<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:1in;text-indent:-.25in;mso-list:l0 level2 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>o<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>Every month<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:1.5in;text-indent:-.25in;mso-list:l0 level3 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>§<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>$25 for calls<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:1.5in;text-indent:-.25in;mso-list:l0 level3 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>§<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>$10 for data<o:p></o:p></p><p class=MsoListParagraphCxSpMiddle style='margin-left:1in;text-indent:-.25in;mso-list:l0 level2 lfo1'><![if !supportLists]><span style='font-family:Symbol'><span style='mso-list:Ignore'>o<span style='font:7.0pt \"Times New Roman\"'>&nbsp;&nbsp;&nbsp;&nbsp; </span></span></span><![endif]>One time only<o:p></o:p></p><p class=MsoNormal><span style='font-size:12.0pt'>Do not send cash to<o:p></o:p></span></p><p class=MsoNormal><span style='font-size:12.0pt'>Ask for Lee at the desk<o:p></o:p></span></p><!--EndFragment--></body></html>",
+      "expectedParts": [
+        "Your new phone plan",
+        "· What you pay",
+        "o Every month",
+        "§ $25 for calls",
+        "§ $10 for data",
+        "o One time only",
+        "Do not send cash to",
+        "Ask for Lee at the desk"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Outlook list seen as text, spaces after the bullet",
+      "gap": "A",
+      "text": "The van will pick you up\r\n·         Have your card out\r\no   the blue one\r\no   not the old one\r\n·         Do not bring a cart bigger than 30 inches\r\nThe driver is Pat",
+      "html": null,
+      "expectedParts": [
+        "The van will pick you up",
+        "· Have your card out",
+        "o the blue one",
+        "o not the old one",
+        "· Do not bring a cart bigger than 30 inches",
+        "The driver is Pat"
+      ],
+      "knownLimit": "Known limit: this plain-text list with no periods still joins the last bullet to the next line. Do not try to fix it.",
+      "actualParts": [
+        "The van will pick you up",
+        "· Have your card out",
+        "o the blue one",
+        "o not the old one",
+        "· Do not bring a cart bigger than 30 inches The driver is Pat"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Quoted plain-text reply with sub-bullets",
+      "gap": "A",
+      "text": "> What to bring:\n>\n> o\tyour ID card\n> o\ta letter from your bank\n> o\tno cash",
+      "html": null,
+      "expectedParts": [
+        "> What to bring:",
+        "> > o your ID card",
+        "> o a letter from your bank",
+        "> o no cash"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Word address with Shift+Enter",
+      "gap": "B",
+      "text": "Elm Street Dental\r\n40 Elm Street\r\nFairview, TX 75001\r\nDo not take the blue pill until Dr. Ortiz calls you to\r\nTake the white pill with lunch",
+      "html": "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:w=\"urn:schemas-microsoft-com:office:word\"><head><meta name=Generator content=\"Microsoft Word 15\"><style><!-- /* Font Definitions */ @font-face {font-family:Symbol;} p.MsoNormal {margin:0in;} --></style></head><body lang=EN-US style='word-wrap:break-word'><!--StartFragment--><p class=MsoNormal><span>Elm Street Dental<br>40 Elm Street<br>Fairview, TX 75001<o:p></o:p></span></p><p class=MsoNormal><span style='font-size:12.0pt'>Do not take the blue pill until Dr. Ortiz calls you to<o:p></o:p></span></p><p class=MsoNormal><span style='font-size:12.0pt'>Take the white pill with lunch<o:p></o:p></span></p><!--EndFragment--></body></html>",
+      "expectedParts": [
+        "Elm Street Dental",
+        "40 Elm Street",
+        "Fairview, TX 75001",
+        "Do not take the blue pill until Dr. Ortiz calls you to",
+        "Take the white pill with lunch"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Outlook forwarded header",
+      "gap": "B",
+      "text": "From: Fairview Heart Center Front Desk <frontdesk@heart.example.com>\r\nSent: Tuesday, December 29, 2026 8:12 AM\r\nTo: Sam Example <sam@example.com>\r\nSubject: Your stress test\r\n\r\nDo not drink coffee before\r\nWear shoes you can walk in\r\nCall 555-0136 if you feel sick",
+      "html": "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:w=\"urn:schemas-microsoft-com:office:word\"><head><meta name=Generator content=\"Microsoft Word 15\"><style><!-- /* Font Definitions */ @font-face {font-family:Symbol;} p.MsoNormal {margin:0in;} --></style></head><body lang=EN-US style='word-wrap:break-word'><!--StartFragment--><div style='border:none;border-top:solid #E1E1E1 1.0pt'><p class=MsoNormal><b>From:</b> Fairview Heart Center Front Desk &lt;frontdesk@heart.example.com&gt;<br>\r\n<b>Sent:</b> Tuesday, December 29, 2026 8:12 AM<br>\r\n<b>To:</b> Sam Example &lt;sam@example.com&gt;<br>\r\n<b>Subject:</b> Your stress test<o:p></o:p></p></div><p class=MsoNormal><o:p>&nbsp;</o:p></p><p class=MsoNormal><span style='font-size:12.0pt'>Do not drink coffee before<o:p></o:p></span></p><p class=MsoNormal><span style='font-size:12.0pt'>Wear shoes you can walk in<o:p></o:p></span></p><p class=MsoNormal><span style='font-size:12.0pt'>Call 555-0136 if you feel sick<o:p></o:p></span></p><!--EndFragment--></body></html>",
+      "expectedParts": [
+        "From: Fairview Heart Center Front Desk <frontdesk@heart.example.com>",
+        "Sent: Tuesday, December 29, 2026 8:12 AM",
+        "To: Sam Example <sam@example.com>",
+        "Subject: Your stress test",
+        "Do not drink coffee before",
+        "Wear shoes you can walk in",
+        "Call 555-0136 if you feel sick"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Google Docs with a blank line",
+      "gap": "B",
+      "text": "Library card renewal\n\nThis is the form we told you to look for\nSign it on the back\n\nDo not mail your old card",
+      "html": "<meta charset='utf-8'><b style=\"font-weight:normal;\" id=\"docs-internal-guid-1f2e\"><p dir=\"ltr\" style=\"line-height:1.38;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:11pt;font-family:Arial;white-space:pre-wrap;\">Library card renewal</span></p><br /><p dir=\"ltr\" style=\"line-height:1.38;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:11pt;font-family:Arial;white-space:pre-wrap;\">This is the form we told you to look for</span></p><p dir=\"ltr\" style=\"line-height:1.38;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:11pt;font-family:Arial;white-space:pre-wrap;\">Sign it on the back</span></p><br /><p dir=\"ltr\" style=\"line-height:1.38;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:11pt;font-family:Arial;white-space:pre-wrap;\">Do not mail your old card</span></p></b>",
+      "expectedParts": [
+        "Library card renewal",
+        "This is the form we told you to look for",
+        "Sign it on the back",
+        "Do not mail your old card"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Google Docs list",
+      "gap": "A+B",
+      "text": "Before the movers come\n\n• Empty the desk\n○ pens and paper\n○ do not leave cash in\n• Label each box\n\nThe truck comes at 9",
+      "html": "<meta charset='utf-8'><b style=\"font-weight:normal;\" id=\"docs-internal-guid-1f2e\"><p dir=\"ltr\" style=\"line-height:1.38;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:11pt;font-family:Arial;white-space:pre-wrap;\">Before the movers come</span></p><br /><ul><li dir=\"ltr\" aria-level=\"1\"><p dir=\"ltr\" style=\"line-height:1.38;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:11pt;font-family:Arial;white-space:pre-wrap;\">Empty the desk</span></p></li><ul><li dir=\"ltr\" aria-level=\"2\"><p dir=\"ltr\" style=\"line-height:1.38;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:11pt;font-family:Arial;white-space:pre-wrap;\">pens and paper</span></p></li><li dir=\"ltr\" aria-level=\"2\"><p dir=\"ltr\" style=\"line-height:1.38;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:11pt;font-family:Arial;white-space:pre-wrap;\">do not leave cash in</span></p></li></ul><li dir=\"ltr\" aria-level=\"1\"><p dir=\"ltr\" style=\"line-height:1.38;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:11pt;font-family:Arial;white-space:pre-wrap;\">Label each box</span></p></li></ul><br /><p dir=\"ltr\" style=\"line-height:1.38;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:11pt;font-family:Arial;white-space:pre-wrap;\">The truck comes at 9</span></p></b>",
+      "expectedParts": [
+        "Before the movers come",
+        "• Empty the desk",
+        "○ pens and paper",
+        "○ do not leave cash in",
+        "• Label each box",
+        "The truck comes at 9"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Gmail forward of a paragraph email",
+      "gap": "B",
+      "text": "---------- Forwarded message ---------\nFrom: Fairview Water <bills@water.example.com>\nDate: Mon, Dec 28, 2026 at 9:14 AM\nSubject: Your bill\nTo: <dana@example.com>\n\n\nDear Dana,\n\nThis is the bill you asked us for\n\nDo not pay it twice",
+      "html": "<div class=\"gmail_quote\"><div dir=\"ltr\" class=\"gmail_attr\">---------- Forwarded message ---------<br>From: <strong>Fairview Water</strong> <span dir=\"auto\">&lt;<a href=\"mailto:bills@water.example.com\">bills@water.example.com</a>&gt;</span><br>Date: Mon, Dec 28, 2026 at 9:14 AM<br>Subject: Your bill<br>To:  &lt;<a>dana@example.com</a>&gt;<br></div><br><br><p>Dear Dana,</p><p>This is the bill you asked us for</p><p>Do not pay it twice</p></div>",
+      "expectedParts": [
+        "---------- Forwarded message ---------",
+        "From: Fairview Water <bills@water.example.com>",
+        "Date: Mon, Dec 28, 2026 at 9:14 AM",
+        "Subject: Your bill",
+        "To: <dana@example.com>",
+        "Dear Dana,",
+        "This is the bill you asked us for",
+        "Do not pay it twice"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Gmail plain-text email, wrapped",
+      "gap": "keep",
+      "text": "Thank you for calling us on Monday. We have now moved your visit to\nTuesday, January 19, 2027. The new office is on the corner of Pine\nStreet and Second Street, next to the library. Please do not eat or\ndrink anything but water unless Dr. Okafor says that you should. Your\nshare of the cost for this visit will be $45.00. Bring your card.",
+      "html": "<div dir=\"ltr\">Thank you for calling us on Monday. We have now moved your visit to<br>Tuesday, January 19, 2027. The new office is on the corner of Pine<br>Street and Second Street, next to the library. Please do not eat or<br>drink anything but water unless Dr. Okafor says that you should. Your<br>share of the cost for this visit will be $45.00. Bring your card.</div>",
+      "expectedParts": [
+        "Thank you for calling us on Monday.",
+        "We have now moved your visit to Tuesday, January 19, 2027.",
+        "The new office is on the corner of Pine Street and Second Street, next to the library.",
+        "Please do not eat or drink anything but water unless Dr. Okafor says that you should.",
+        "Your share of the cost for this visit will be $45.00.",
+        "Bring your card."
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Outlook plain-text email, wrapped",
+      "gap": "keep",
+      "text": "Thank you for calling us on Monday. We have now moved your visit to\r\nTuesday, January 19, 2027. The new office is on the corner of Pine\r\nStreet and Second Street, next to the library. Please do not eat or\r\ndrink anything but water unless Dr. Okafor says that you should. Your\r\nshare of the cost for this visit will be $45.00. Bring your card.",
+      "html": "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\" xmlns:w=\"urn:schemas-microsoft-com:office:word\"><head><meta name=Generator content=\"Microsoft Word 15\"><style><!-- /* Font Definitions */ @font-face {font-family:Symbol;} p.MsoNormal {margin:0in;} --></style></head><body lang=EN-US style='word-wrap:break-word'><!--StartFragment--><p class=MsoPlainText>Thank you for calling us on Monday. We have now moved your visit to<o:p></o:p></p><p class=MsoPlainText>Tuesday, January 19, 2027. The new office is on the corner of Pine<o:p></o:p></p><p class=MsoPlainText>Street and Second Street, next to the library. Please do not eat or<o:p></o:p></p><p class=MsoPlainText>drink anything but water unless Dr. Okafor says that you should. Your<o:p></o:p></p><p class=MsoPlainText>share of the cost for this visit will be $45.00. Bring your card.<o:p></o:p></p><!--EndFragment--></body></html>",
+      "expectedParts": [
+        "Thank you for calling us on Monday.",
+        "We have now moved your visit to Tuesday, January 19, 2027.",
+        "The new office is on the corner of Pine Street and Second Street, next to the library.",
+        "Please do not eat or drink anything but water unless Dr. Okafor says that you should.",
+        "Your share of the cost for this visit will be $45.00.",
+        "Bring your card."
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Wrapped lines inside one paragraph tag",
+      "gap": "keep",
+      "text": "Thank you for calling us on Monday. We have now moved your visit to\nTuesday, January 19, 2027. The new office is on the corner of Pine\nStreet and Second Street, next to the library. Please do not eat or\ndrink anything but water unless Dr. Okafor says that you should. Your\nshare of the cost for this visit will be $45.00. Bring your card.",
+      "html": "<p>Thank you for calling us on Monday. We have now moved your visit to<br>\nTuesday, January 19, 2027. The new office is on the corner of Pine<br>\nStreet and Second Street, next to the library. Please do not eat or<br>\ndrink anything but water unless Dr. Okafor says that you should. Your<br>\nshare of the cost for this visit will be $45.00. Bring your card.</p>",
+      "expectedParts": [
+        "Thank you for calling us on Monday.",
+        "We have now moved your visit to Tuesday, January 19, 2027.",
+        "The new office is on the corner of Pine Street and Second Street, next to the library.",
+        "Please do not eat or drink anything but water unless Dr. Okafor says that you should.",
+        "Your share of the cost for this visit will be $45.00.",
+        "Bring your card."
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Wrapped email under a paragraph reply",
+      "gap": "keep",
+      "text": "Hi Dana,\n\nHere is what the clinic wrote.\n\nThank you for calling us on Monday. We have now moved your visit to\nTuesday, January 19, 2027. The new office is on the corner of Pine\nStreet and Second Street, next to the library. Please do not eat or\ndrink anything but water unless Dr. Okafor says that you should. Your\nshare of the cost for this visit will be $45.00. Bring your card.",
+      "html": "<p>Hi Dana,</p><p>Here is what the clinic wrote.</p><div class=\"gmail_quote\">Thank you for calling us on Monday. We have now moved your visit to<br>Tuesday, January 19, 2027. The new office is on the corner of Pine<br>Street and Second Street, next to the library. Please do not eat or<br>drink anything but water unless Dr. Okafor says that you should. Your<br>share of the cost for this visit will be $45.00. Bring your card.</div>",
+      "expectedParts": [
+        "Hi Dana,",
+        "Here is what the clinic wrote.",
+        "Thank you for calling us on Monday.",
+        "We have now moved your visit to Tuesday, January 19, 2027.",
+        "The new office is on the corner of Pine Street and Second Street, next to the library.",
+        "Please do not eat or drink anything but water unless Dr. Okafor says that you should.",
+        "Your share of the cost for this visit will be $45.00.",
+        "Bring your card."
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Wrapped plain text, no HTML",
+      "gap": "keep",
+      "text": "Thank you for calling us on Monday. We have now moved your visit to\r\nTuesday, January 19, 2027. The new office is on the corner of Pine\r\nStreet and Second Street, next to the library. Please do not eat or\r\ndrink anything but water unless Dr. Okafor says that you should. Your\r\nshare of the cost for this visit will be $45.00. Bring your card.",
+      "html": null,
+      "expectedParts": [
+        "Thank you for calling us on Monday.",
+        "We have now moved your visit to Tuesday, January 19, 2027.",
+        "The new office is on the corner of Pine Street and Second Street, next to the library.",
+        "Please do not eat or drink anything but water unless Dr. Okafor says that you should.",
+        "Your share of the cost for this visit will be $45.00.",
+        "Bring your card."
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Line starting with o'clock",
+      "gap": "keep",
+      "text": "The bus to the lake leaves the front door at nine\no'clock on Friday and comes back at four.",
+      "html": null,
+      "expectedParts": [
+        "The bus to the lake leaves the front door at nine o'clock on Friday and comes back at four."
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Lone o with one space",
+      "gap": "keep",
+      "text": "On the form, put an x or an\no in every box that is about you.",
+      "html": null,
+      "expectedParts": [
+        "On the form, put an x or an o in every box that is about you."
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Capital O",
+      "gap": "keep",
+      "text": "The lab has checked the sample that you gave us last week, and it shows that your blood type is\nO positive. Keep this card.",
+      "html": null,
+      "expectedParts": [
+        "The lab has checked the sample that you gave us last week, and it shows that your blood type is O positive.",
+        "Keep this card."
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Law section sign after a wrap",
+      "gap": "keep",
+      "text": "You have a right to a hearing under state law, as set out in\n§ 1024 of the housing law. Ask us for a copy.",
+      "html": null,
+      "expectedParts": [
+        "You have a right to a hearing under state law, as set out in § 1024 of the housing law.",
+        "Ask us for a copy."
+      ]
+    }
+  ]
+}

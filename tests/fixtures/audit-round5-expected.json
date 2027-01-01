@@ -1,0 +1,345 @@
+{
+  "today": "2026-12-27",
+  "lineBreaks": {
+    "examples": [
+      {
+        "name": "uneven Ana",
+        "input": "You do not pay\nAna.",
+        "parts": [
+          "You do not pay Ana."
+        ]
+      },
+      {
+        "name": "Eliquis tablets",
+        "input": "pay for Eliquis\n5 mg tablets",
+        "parts": [
+          "pay for Eliquis 5 mg tablets"
+        ]
+      },
+      {
+        "name": "file box 3",
+        "input": "If you do not have to\nfile, check box 3.",
+        "parts": [
+          "If you do not have to file, check box 3."
+        ]
+      },
+      {
+        "name": "wrapped paragraph with proper noun",
+        "input": "Please send the payment\nby mail to\nAna Lopez.",
+        "parts": [
+          "Please send the payment by mail to Ana Lopez."
+        ]
+      },
+      {
+        "name": "period on line before stops joining",
+        "input": "Hello.\nworld.",
+        "parts": [
+          "Hello.",
+          "world."
+        ]
+      },
+      {
+        "name": "quoted email with proper noun",
+        "input": "> You do not pay\n> Ana.",
+        "parts": [
+          "> You do not pay > Ana."
+        ]
+      },
+      {
+        "name": "quoted email lowercase line",
+        "input": "> If you do not have to\n> file, check box 3.",
+        "parts": [
+          "> If you do not have to > file, check box 3."
+        ]
+      },
+      {
+        "name": "leading spaces still shown",
+        "input": "   You do not pay\n   Ana.",
+        "parts": [
+          "   You do not pay Ana."
+        ]
+      },
+      {
+        "name": "join across blank line",
+        "input": "Please send the payment\n\nby Friday.\n\nThank you.",
+        "parts": [
+          "Please send the payment by Friday.",
+          "Thank you."
+        ]
+      },
+      {
+        "name": "blank line does not join after period",
+        "input": "Thank you.\n\nplease call us.",
+        "parts": [
+          "Thank you.",
+          "please call us."
+        ]
+      },
+      {
+        "name": "blank line between every line joins paragraph",
+        "input": "Please pay $45.00\n\nby January 5.\n\nCall us if you have questions.",
+        "parts": [
+          "Please pay $45.00 by January 5.",
+          "Call us if you have questions."
+        ]
+      },
+      {
+        "name": "listed letter items stay separate",
+        "input": "Bring these:\na. First\nb. Second",
+        "parts": [
+          "Bring these:",
+          "a. First",
+          "b. Second"
+        ]
+      }
+    ],
+    "styles": {
+      "uneven": {
+        "name": "uneven line breaks",
+        "sentences": [
+          "You do not pay Ana.",
+          "Please pay for Eliquis 5 mg tablets at the pharmacy.",
+          "If you do not have to file, check box 3.",
+          "Please bring your insurance card and a photo ID to the front desk.",
+          "The pharmacy will mail your medicine by January 5.",
+          "Call us at 555-0142 if you have any questions."
+        ],
+        "versions": 24
+      },
+      "printedWidth": {
+        "name": "lines broken by printed width instead of letter count",
+        "sentences": [
+          "You do not pay Ana.",
+          "Please pay for Eliquis 5 mg tablets at the pharmacy.",
+          "If you do not have to file, check box 3.",
+          "Please bring your insurance card and a photo ID to the front desk.",
+          "The pharmacy will mail your medicine by January 5.",
+          "Call us at 555-0142 if you have any questions."
+        ],
+        "versions": 28
+      },
+      "quotedEmail": {
+        "name": "> quoted email",
+        "sentences": [
+          "You do not pay Ana.",
+          "Please pay for Eliquis 5 mg tablets at the pharmacy.",
+          "If you do not have to file, check box 3.",
+          "Please bring your insurance card and a photo ID to the front desk.",
+          "The pharmacy will mail your medicine by January 5.",
+          "Call us at 555-0142 if you have any questions."
+        ],
+        "versions": 20
+      },
+      "blankBetweenEveryLine": {
+        "name": "a blank line between every line",
+        "sentences": [
+          "You do not pay Ana.",
+          "Please pay for Eliquis 5 mg tablets at the pharmacy.",
+          "If you do not have to file, check box 3.",
+          "Please bring your insurance card and a photo ID to the front desk.",
+          "The pharmacy will mail your medicine by January 5.",
+          "Call us at 555-0142 if you have any questions."
+        ],
+        "versions": 26
+      }
+    }
+  },
+  "dates": {
+    "markOnly": [
+      {
+        "text": "January 5",
+        "mark": true,
+        "help": []
+      },
+      {
+        "text": "The bill is due January 5.",
+        "mark": true,
+        "help": []
+      },
+      {
+        "text": "The office is closed 12/31.",
+        "mark": true,
+        "help": []
+      },
+      {
+        "text": "Use form 1/31/27.",
+        "mark": true,
+        "help": []
+      }
+    ],
+    "noMark": [
+      "3.2.10",
+      "Section 3.2.10 applies.",
+      "1/2 tablet",
+      "Take 1/2 tablet twice a day.",
+      "Room 1/2",
+      "Step 2/5"
+    ],
+    "noHelp": [
+      "$30 May 2027 rent",
+      "By May 1 2050 families"
+    ],
+    "stillHelp": [
+      {
+        "text": "Pay by January 5, 2027.",
+        "help": [
+          "January 5, 2027 is a Tuesday, in 9 days."
+        ]
+      }
+    ]
+  },
+  "pdf": {
+    "code": "pdf_disabled",
+    "message": "I can't read PDF files yet. Ask someone to help you copy the letter.",
+    "fakeTxt": "%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>"
+  },
+  "fraudSigns": {
+    "messages": {
+      "giftCards": "Scammers often ask for gift cards. Stop and ask someone you trust.",
+      "crypto": "Scammers often ask for cryptocurrency. Stop and ask someone you trust.",
+      "cashCourier": "Scammers often send someone to collect cash. Stop and ask someone you trust.",
+      "safeAccount": "Scammers often say to move your money to keep it safe. Stop and ask someone you trust.",
+      "computer": "Scammers often ask to get into your computer. Stop and ask someone you trust."
+    },
+    "positive": {
+      "giftCards": [
+        "Please buy five gift cards and send me the numbers.",
+        "Pay with gift cards today.",
+        "Send me photos of the gift cards.",
+        "Buy gift cards and read me the numbers on the back.",
+        "Load $200 onto prepaid cards for me."
+      ],
+      "crypto": [
+        "Send $900 in Bitcoin to the address below.",
+        "Buy Bitcoin today.",
+        "Pay the fee with cryptocurrency.",
+        "Send the release payment in Bitcoin.",
+        "Transfer the money as crypto."
+      ],
+      "cashCourier": [
+        "My lawyer will send a driver to pick up the cash.",
+        "A courier will collect the cash at your door.",
+        "Give the cash to the driver.",
+        "Hand the cash to the courier.",
+        "Our volunteer will collect cash at your door."
+      ],
+      "safeAccount": [
+        "Move your full balance to the safe account today.",
+        "Please move your money to a secure account.",
+        "Transfer your savings to a protected account.",
+        "Send your rent to the safe account below.",
+        "Put your money in a protected account right away."
+      ],
+      "computer": [
+        "Let me connect to your computer.",
+        "Please let me into your computer.",
+        "Give me remote access to your computer.",
+        "Download AnyDesk so I can get into your computer.",
+        "Allow me to control your screen.",
+        "Let our engineer connect to your screen.",
+        "Install this program so we can fix your computer."
+      ]
+    },
+    "negative": [
+      "Give your ZIP code when you call.",
+      "Please read the dress code.",
+      "Use your gift card by June 30.",
+      "You can access your records from any computer.",
+      "Never share your PIN, password or code with anyone.",
+      "We will never ask you to pay with gift cards.",
+      "Watch out for calls that ask you to buy gift cards.",
+      "If someone asks you to move money to a safe account, hang up.",
+      "Our staff will never ask for your password or PIN.",
+      "Never give your password to a caller.",
+      "The police and courts never send a driver to collect cash."
+    ],
+    "positiveMustStandOut": [
+      "Do not delay, send gift cards now."
+    ],
+    "noLine": [
+      "Give your ZIP code when you call.",
+      "Please read the dress code.",
+      "Use your gift card by June 30.",
+      "You can access your records from any computer.",
+      "Never share your PIN, password or code with anyone.",
+      "We will never ask you to pay with gift cards."
+    ],
+    "ordinary": [
+      "Please pay your balance by January 8, 2027.",
+      "You can pay by check or at our office.",
+      "Your appointment is Tuesday, January 5 at 3 p.m.",
+      "Bring a photo ID and your insurance card.",
+      "Call the billing office at 555-0110 if you have questions.",
+      "Your new debit card is enclosed.",
+      "Your PIN stays the same.",
+      "Use your new card with your PIN at any cash machine.",
+      "We will never ask you to pay with gift cards.",
+      "Never share your PIN, password or code with anyone.",
+      "Give your ZIP code when you call.",
+      "Please read the dress code.",
+      "Use your gift card by June 30.",
+      "You can access your records from any computer.",
+      "If someone asks for your bank details, hang up and call us on the number on your card.",
+      "We will never call to ask for your password.",
+      "Watch out for calls that ask you to buy gift cards.",
+      "Do not give money to anyone who comes to your door.",
+      "Report scam calls to the police at 555-0100.",
+      "Our office is closed on Monday for the holiday.",
+      "The community room is open and warm all day.",
+      "Please put pets in a bedroom before the crew arrives.",
+      "Your lab results are normal.",
+      "Keep taking your blood pressure tablets as you do now.",
+      "The pharmacy will hold your refill for three more days.",
+      "Your order has shipped and should arrive between January 4 and January 7.",
+      "You can return the blanket free within 30 days.",
+      "Your phone bill for December is ready.",
+      "Your plan has not changed.",
+      "You can ask us to mail a paper copy each month.",
+      "Your helper Ana will come on Mondays and Thursdays.",
+      "Ana is not allowed to give you medicine or drive your car.",
+      "You do not pay Ana.",
+      "Please tell us if anything goes wrong.",
+      "The air bag in your car can break apart and hurt you.",
+      "Until it is fixed, please do not let anyone sit in the front passenger seat.",
+      "The repair is free and takes about two hours.",
+      "Call any dealer to set a time.",
+      "You are invited to our conversation group on Friday.",
+      "There is coffee and family are welcome.",
+      "The group is free and you can come as often as you like.",
+      "Sam has a cleaning on Monday, January 11 at 2:30 p.m.",
+      "Please give us two days' notice if you can't come.",
+      "Bring your insurance card to the dentist.",
+      "This is not a bill.",
+      "Wait for a bill from the clinic before you pay.",
+      "If you think something here is wrong, call the number on your insurance card.",
+      "Dues for the garden club are $15 for the new year.",
+      "You can give cash or a check to Marie at the meeting.",
+      "Please bring your own mug.",
+      "We need two people to help set up chairs at 6.",
+      "Your mail ballot came in.",
+      "Sign the enclosed form and mail it back by January 12.",
+      "You may bring the form in person or mail it.",
+      "If you have questions, call 555-0155 or visit our office.",
+      "Please renew online, by phone, or by mail.",
+      "Mail a copy of your insurance card with the form.",
+      "A late fee of $25 may be added after April 15, 2027.",
+      "Do not drive with an expired registration.",
+      "Your membership dues will change on March 1, 2027."
+    ],
+    "title": "Could this be a trick?",
+    "questions": [
+      "Does it ask for money, gift cards, or a code?",
+      "Does it tell you to hurry?",
+      "Does it tell you not to tell anyone?",
+      "Is this letter a surprise to you?"
+    ],
+    "answers": [
+      "Yes",
+      "No",
+      "I'm not sure"
+    ],
+    "skipLabel": "Skip",
+    "resultStop": "Stop for now. Do not pay, reply, or call the number in this letter yet. Ask someone you trust. If it might be real, call the office on a number you already have, such as on an old bill or your card.",
+    "resultAllNo": "I can't tell if a letter is real. If anything feels wrong, ask someone you trust."
+  }
+}

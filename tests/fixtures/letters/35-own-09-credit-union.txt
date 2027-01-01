@@ -1,0 +1,6 @@
+Summit Credit Union
+Security Alert
+
+We detected a request to change your password.
+Never share your password or one-time code.
+Call 555-0150 to verify your account.

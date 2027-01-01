@@ -1,0 +1,1010 @@
+{
+  "dayCounts": [
+    {
+      "name": "quoted due date",
+      "text": "Due date: 01/05/2027\nReply within 30 days of this letter.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "quoted due date no final period",
+      "text": "Due date: 01/05/2027\nReply within 30 days of this letter",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "birth date",
+      "text": "Birth date: 01/05/2027\nReply within 30 days of this letter.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "service date",
+      "text": "Service date: 01/05/2027\nYou have 15 days from this notice.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "hearing date",
+      "text": "Hearing date: 01/05/2027\nRespond within 10 days of the notice date.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "visit date",
+      "text": "Visit date: 01/05/2027\nAnswer within 20 days of this letter.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "due date short",
+      "text": "Due date: 01/05/2027\nReturn within 14 days of this letter.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "notice date phrase",
+      "text": "Notice date: January 4, 2027\nReply within 30 days of the notice date.",
+      "expect": [
+        "30 days after January 4 is February 3, 2027. Call to check."
+      ],
+      "expectAbsent": null
+    },
+    {
+      "name": "date of this notice phrase",
+      "text": "Date of this notice: January 4, 2027\nReply within 30 days of this notice.",
+      "expect": [
+        "30 days after January 4 is February 3, 2027. Call to check."
+      ],
+      "expectAbsent": null
+    },
+    {
+      "name": "letter date phrase",
+      "text": "Letter date: December 14, 2026\nReply within 30 days of this letter.",
+      "expect": [
+        "30 days after December 14 is January 13, 2027. Call to check."
+      ],
+      "expectAbsent": null
+    },
+    {
+      "name": "date of this letter phrase",
+      "text": "Date of this letter: December 14, 2026\nReply within 30 days of this letter.",
+      "expect": [
+        "30 days after December 14 is January 13, 2027. Call to check."
+      ],
+      "expectAbsent": null
+    },
+    {
+      "name": "plain Dated",
+      "text": "Dated: December 14, 2026\nReply within 30 days of this letter.",
+      "expect": [
+        "30 days after December 14 is January 13, 2027. Call to check."
+      ],
+      "expectAbsent": null
+    },
+    {
+      "name": "plain Date",
+      "text": "Date: December 14, 2026\nReply within 30 days of the notice date.",
+      "expect": [
+        "30 days after December 14 is January 13, 2027. Call to check."
+      ],
+      "expectAbsent": null
+    },
+    {
+      "name": "plain Date letter",
+      "text": "Date: December 14, 2026\nReply within 30 days of this letter.",
+      "expect": [
+        "30 days after December 14 is January 13, 2027. Call to check."
+      ],
+      "expectAbsent": null
+    },
+    {
+      "name": "statement date",
+      "text": "Statement date: December 14, 2026\nReply within 30 days of this statement.",
+      "expect": [
+        "30 days after December 14 is January 13, 2027. Call to check."
+      ],
+      "expectAbsent": null
+    },
+    {
+      "name": "bill date",
+      "text": "Bill date: December 14, 2026\nReply within 30 days of this bill.",
+      "expect": [
+        "30 days after December 14 is January 13, 2027. Call to check."
+      ],
+      "expectAbsent": null
+    },
+    {
+      "name": "wrong anchor notice date with letter label",
+      "text": "Letter date: December 14, 2026\nReply within 30 days of the notice date.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "wrong anchor letter with notice label",
+      "text": "Notice date: December 14, 2026\nReply within 30 days of this letter.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "two possible start dates",
+      "text": "Notice date: December 14, 2026\nDated: December 15, 2026\nReply within 30 days of this notice.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "receive word",
+      "text": "Notice date: December 14, 2026\nReply within 30 days of receiving this notice.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "get word",
+      "text": "Notice date: December 14, 2026\nReply within 30 days of getting this notice.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "business days",
+      "text": "Notice date: December 14, 2026\nReply within 10 business days of this notice.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "working days",
+      "text": "Notice date: December 14, 2026\nReply within 10 working days of this notice.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "change word",
+      "text": "Notice date: December 14, 2026\nReply within 30 days of a change to this notice.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "visit word",
+      "text": "Notice date: December 14, 2026\nReply within 30 days of your visit.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "due word",
+      "text": "Notice date: December 14, 2026\nReply within 30 days of the due date.",
+      "expect": [],
+      "expectAbsent": {}
+    },
+    {
+      "name": "one day singular",
+      "text": "Notice date: December 14, 2026\nReply within 1 day of this notice.",
+      "expect": [
+        "1 day after December 14 is December 15, 2026. Call to check."
+      ],
+      "expectAbsent": null
+    }
+  ],
+  "splits": [
+    {
+      "name": "appt wrapped",
+      "input": "Your appt.\nis Tues.",
+      "parts": [
+        "Your appt. is Tues."
+      ]
+    },
+    {
+      "name": "appt variation Wed",
+      "input": "Your appt.\nis Wed.",
+      "parts": [
+        "Your appt. is Wed."
+      ]
+    },
+    {
+      "name": "appt variation Dr",
+      "input": "See Dr.\nPatel on Monday.",
+      "parts": [
+        "See Dr. Patel on Monday."
+      ]
+    },
+    {
+      "name": "appt variation St",
+      "input": "Call St.\nMary's office.",
+      "parts": [
+        "Call St. Mary's office."
+      ]
+    },
+    {
+      "name": "appt variation Mrs",
+      "input": "Visit Mrs.\nLee tomorrow.",
+      "parts": [
+        "Visit Mrs. Lee tomorrow."
+      ]
+    },
+    {
+      "name": "appt variation number",
+      "input": "Your ref.\nis 4042.",
+      "parts": [
+        "Your ref. is 4042."
+      ]
+    },
+    {
+      "name": "mg wrapped",
+      "input": "Take 5 mg.\ndaily.",
+      "parts": [
+        "Take 5 mg. daily."
+      ]
+    },
+    {
+      "name": "mg variation 10",
+      "input": "Take 10 mg.\nat night.",
+      "parts": [
+        "Take 10 mg. at night."
+      ]
+    },
+    {
+      "name": "mg variation ml",
+      "input": "Take 5 ml.\nwith food.",
+      "parts": [
+        "Take 5 ml. with food."
+      ]
+    },
+    {
+      "name": "mg variation no",
+      "input": "Take No.\n5 tablets daily.",
+      "parts": [
+        "Take No. 5 tablets daily."
+      ]
+    },
+    {
+      "name": "mg variation ext",
+      "input": "Call ext.\n24 for help.",
+      "parts": [
+        "Call ext. 24 for help."
+      ]
+    },
+    {
+      "name": "mg variation Jan",
+      "input": "Due Jan.\n12 by mail.",
+      "parts": [
+        "Due Jan. 12 by mail."
+      ]
+    },
+    {
+      "name": "date wrapped sentence",
+      "input": "Your visit is\non January\n12. Do not be late.",
+      "parts": [
+        "Your visit is on January 12.",
+        "Do not be late."
+      ]
+    },
+    {
+      "name": "date wrapped February",
+      "input": "on February\n3. Bring your ID.",
+      "parts": [
+        "on February 3.",
+        "Bring your ID."
+      ]
+    },
+    {
+      "name": "date wrapped March",
+      "input": "on March\n15. Call us first.",
+      "parts": [
+        "on March 15.",
+        "Call us first."
+      ]
+    },
+    {
+      "name": "date wrapped April",
+      "input": "on April\n1. Do not forget.",
+      "parts": [
+        "on April 1.",
+        "Do not forget."
+      ]
+    },
+    {
+      "name": "date wrapped May",
+      "input": "on May\n9. Please sign.",
+      "parts": [
+        "on May 9.",
+        "Please sign."
+      ]
+    },
+    {
+      "name": "date wrapped June",
+      "input": "on June\n20. Pay the fee.",
+      "parts": [
+        "on June 20.",
+        "Pay the fee."
+      ]
+    },
+    {
+      "name": "number list ordered",
+      "input": "1. First\n2. Second\n3. Third",
+      "parts": [
+        "1. First",
+        "2. Second",
+        "3. Third"
+      ]
+    },
+    {
+      "name": "number not list gap",
+      "input": "1. First\n3. Third",
+      "parts": [
+        "1. First 3. Third"
+      ]
+    },
+    {
+      "name": "number not list unfinished before",
+      "input": "Please bring\n2. Tables",
+      "parts": [
+        "Please bring 2. Tables"
+      ]
+    },
+    {
+      "name": "number not list start at 2",
+      "input": "2. Second\n3. Third",
+      "parts": [
+        "2. Second 3. Third"
+      ]
+    },
+    {
+      "name": "number after finished sentence",
+      "input": "Bring these items.\n1. First\n2. Second",
+      "parts": [
+        "Bring these items.",
+        "1. First",
+        "2. Second"
+      ]
+    },
+    {
+      "name": "address full",
+      "input": "123 Main St\nSpringfield, IL 62704",
+      "parts": [
+        "123 Main St Springfield, IL 62704"
+      ]
+    },
+    {
+      "name": "address PO box",
+      "input": "P.O. Box 900\nSpringfield, IL 62704",
+      "parts": [
+        "P.O. Box 900 Springfield, IL 62704"
+      ]
+    },
+    {
+      "name": "address city line only is ordinary",
+      "input": "Acme Widgets\nSpringfield",
+      "parts": [
+        "Acme Widgets Springfield"
+      ]
+    },
+    {
+      "name": "address street word required",
+      "input": "123 Main\nSpringfield, IL 62704",
+      "parts": [
+        "123 Main Springfield, IL 62704"
+      ]
+    },
+    {
+      "name": "address no zip is ordinary",
+      "input": "123 Main St\nSpringfield, IL",
+      "parts": [
+        "123 Main St Springfield, IL"
+      ]
+    },
+    {
+      "name": "rent ledger rows separate",
+      "input": "Date Description Amount Balance\n01/01 Rent 900.00 900.00\n01/02 Late fee 25.00 925.00\nThank you.",
+      "parts": [
+        "Date Description Amount Balance",
+        "01/01 Rent 900.00 900.00",
+        "01/02 Late fee 25.00 925.00",
+        "Thank you."
+      ]
+    },
+    {
+      "name": "table sentence after own part",
+      "input": "Date Description Amount\n01/01 Rent 900.00\nPlease pay by January 8, 2027.",
+      "parts": [
+        "Date Description Amount",
+        "01/01 Rent 900.00",
+        "Please pay by January 8, 2027."
+      ]
+    },
+    {
+      "name": "table sentence after table variation",
+      "input": "Item Cost\nWater 12.50\nTotal 12.50\nCall us today.",
+      "parts": [
+        "Item Cost",
+        "Water 12.50",
+        "Total 12.50",
+        "Call us today."
+      ]
+    }
+  ],
+  "pdf": {
+    "firstScreen": "Check this against your paper letter.",
+    "layoutWarning": "The order of the words may be wrong. Check your paper letter.",
+    "unreadableWarning": {},
+    "filledHeading": "Filled in on page 1",
+    "noteHeading": "Note on page 1",
+    "checkboxChecked": "checked",
+    "checkboxUnchecked": "not checked",
+    "columnsOrder": [
+      "Left column line one.",
+      "Left column line two.",
+      "Right column line one.",
+      "Right column line two."
+    ],
+    "formParts": [
+      "Filled in on page 1: Patient name: Dana Brooks",
+      "Filled in on page 1: Agree to terms: checked",
+      "Filled in on page 1: Newsletters: not checked",
+      "Note on page 1: Please call me Thursday"
+    ]
+  },
+  "screens": {
+    "title": "Letterpause",
+    "introNotice": "I may miss some marks. Read every part.",
+    "pdfNotice": "Check this against your paper letter.",
+    "startOverClears": [
+      "whole-text",
+      "part-text",
+      "part-marks",
+      "part-help-list"
+    ],
+    "focusAfterMove": "part-count",
+    "nextTabs": 1,
+    "wholeKeepsBreaks": true,
+    "wholeScrollsToCurrent": true,
+    "buttonsOnScreens": [
+      "intro-read-button",
+      "intro-stop-button",
+      "done-read-button",
+      "done-stop-button",
+      "whole-read-button",
+      "whole-stop-button"
+    ]
+  },
+  "careful": {
+    "text": "Be careful. This letter mentions something that scams often use. Talk to someone you trust before you do anything.",
+    "quoted": {
+      "Never share your password.": false,
+      "Do not delay, send gift cards now.": true
+    },
+    "scam": [
+      {
+        "text": "Buy gift cards at the store and send us the codes today.",
+        "expected": true
+      },
+      {
+        "text": "Pay for this bill with Google Play gift cards.",
+        "expected": true
+      },
+      {
+        "text": "Purchase Apple gift cards and read us the numbers.",
+        "expected": true
+      },
+      {
+        "text": "Send Steam gift cards to keep your account open.",
+        "expected": true
+      },
+      {
+        "text": "Send $500 in Bitcoin to this address now.",
+        "expected": true
+      },
+      {
+        "text": "Pay the fee in cryptocurrency before Friday.",
+        "expected": true
+      },
+      {
+        "text": "Please wire the money to our bank today.",
+        "expected": true
+      },
+      {
+        "text": "Send the funds by Western Union.",
+        "expected": true
+      },
+      {
+        "text": "Pay your bill through Zelle right now.",
+        "expected": true
+      },
+      {
+        "text": "Use Venmo to pay this bill immediately.",
+        "expected": true
+      },
+      {
+        "text": "Send the payment through Cash App.",
+        "expected": true
+      },
+      {
+        "text": "Pay your balance through PayPal today.",
+        "expected": true
+      },
+      {
+        "text": "Move your savings to a safe account.",
+        "expected": true
+      },
+      {
+        "text": "Transfer your money to a new account we opened for you.",
+        "expected": true
+      },
+      {
+        "text": "Send your balance to this different account right away.",
+        "expected": true
+      },
+      {
+        "text": "Read us the card number on the back of your card.",
+        "expected": true
+      },
+      {
+        "text": "Give me the CVV code from your card.",
+        "expected": true
+      },
+      {
+        "text": "Tell me your PIN to verify the account.",
+        "expected": true
+      },
+      {
+        "text": "Share your password so we can unlock the account.",
+        "expected": true
+      },
+      {
+        "text": "Send us your Social Security number to confirm your identity.",
+        "expected": true
+      },
+      {
+        "text": "Read the six digits we just texted to you.",
+        "expected": true
+      },
+      {
+        "text": "Give us the verification code you received.",
+        "expected": true
+      },
+      {
+        "text": "Let a technician connect to your computer to fix the problem.",
+        "expected": true
+      },
+      {
+        "text": "Allow remote access to your computer now.",
+        "expected": true
+      },
+      {
+        "text": "This is a virus alert. Call this number immediately.",
+        "expected": true
+      },
+      {
+        "text": "A warrant is out for your arrest unless you pay now.",
+        "expected": true
+      },
+      {
+        "text": "Do not tell your family about this payment.",
+        "expected": true
+      },
+      {
+        "text": "Keep this secret from your bank.",
+        "expected": true
+      },
+      {
+        "text": "Stay on the phone until we finish the transfer.",
+        "expected": true
+      },
+      {
+        "text": "Do not hang up while we verify your account.",
+        "expected": true
+      },
+      {
+        "text": "You won a prize. Send a fee to collect it.",
+        "expected": true
+      },
+      {
+        "text": "Do not delay, send gift cards now.",
+        "expected": true
+      }
+    ],
+    "harmless": [
+      {
+        "text": "Never share your password with anyone.",
+        "expected": false
+      },
+      {
+        "text": "Do not send gift cards to pay a bill.",
+        "expected": false
+      },
+      {
+        "text": "Never wire money to someone you do not know.",
+        "expected": false
+      },
+      {
+        "text": "Do not give your PIN to anyone.",
+        "expected": false
+      },
+      {
+        "text": "Never read a verification code aloud to a caller.",
+        "expected": false
+      },
+      {
+        "text": "Do not let a stranger connect to your computer.",
+        "expected": false
+      },
+      {
+        "text": "Never pay a fee to claim a prize.",
+        "expected": false
+      },
+      {
+        "text": "Do not stay on the phone with a stranger.",
+        "expected": false
+      },
+      {
+        "text": "Do not keep this a secret from your family.",
+        "expected": false
+      },
+      {
+        "text": "We will never ask for your Social Security number.",
+        "expected": false
+      },
+      {
+        "text": "Please call our office at 555-0142 with questions.",
+        "expected": false
+      },
+      {
+        "text": "Your appointment is Monday, January 11, 2027.",
+        "expected": false
+      },
+      {
+        "text": "Bring your insurance card to your visit.",
+        "expected": false
+      },
+      {
+        "text": "The fee for a late return is $5.00.",
+        "expected": false
+      },
+      {
+        "text": "Send the signed form back in the envelope.",
+        "expected": false
+      },
+      {
+        "text": "I have a gift for the children.",
+        "expected": false
+      },
+      {
+        "text": "Your bill is ready to view.",
+        "expected": false
+      },
+      {
+        "text": "Pay by check or money order.",
+        "expected": false
+      },
+      {
+        "text": "Ask your doctor before you take this medicine.",
+        "expected": false
+      },
+      {
+        "text": "The technician repaired the printer yesterday.",
+        "expected": false
+      },
+      {
+        "text": "This is a reminder about your eye exam.",
+        "expected": false
+      },
+      {
+        "text": "Your package will arrive on Tuesday.",
+        "expected": false
+      },
+      {
+        "text": "Please sign and return the form.",
+        "expected": false
+      },
+      {
+        "text": "Visit our office in Room 1/2.",
+        "expected": false
+      },
+      {
+        "text": "Take 1/2 tablet with breakfast.",
+        "expected": false
+      },
+      {
+        "text": "Report cards go home on Friday.",
+        "expected": false
+      },
+      {
+        "text": "Mail delivery stops on the holiday.",
+        "expected": false
+      },
+      {
+        "text": "No payment is required.",
+        "expected": false
+      },
+      {
+        "text": "You do not have to pay anything today.",
+        "expected": false
+      },
+      {
+        "text": "Our office never asks for gift cards.",
+        "expected": false
+      }
+    ]
+  },
+  "marks": {
+    "labels": {
+      "ask": "May ask you to do something",
+      "doNot": "Has a 'not' in it. Read with care.",
+      "dateTime": "Date or time",
+      "money": "Money",
+      "phone": "Phone or fax"
+    },
+    "ask": [
+      {
+        "text": "Execute the form and return it.",
+        "expected": true
+      },
+      {
+        "text": "Leave the keys with the manager.",
+        "expected": true
+      },
+      {
+        "text": "Hold the check until Friday.",
+        "expected": true
+      },
+      {
+        "text": "Renew your registration by June 1.",
+        "expected": true
+      },
+      {
+        "text": "Use the enclosed envelope.",
+        "expected": true
+      },
+      {
+        "text": "Avoid parking on the street.",
+        "expected": true
+      },
+      {
+        "text": "We need your answers by Friday.",
+        "expected": true
+      },
+      {
+        "text": "You have 10 days to respond.",
+        "expected": true
+      },
+      {
+        "text": "You have the right to appeal.",
+        "expected": true
+      },
+      {
+        "text": "Payment is due now.",
+        "expected": true
+      },
+      {
+        "text": "Pay now or else we will close the account.",
+        "expected": true
+      },
+      {
+        "text": "Bring ID unless you call first.",
+        "expected": true
+      },
+      {
+        "text": "Report cards go home on Friday.",
+        "expected": false
+      },
+      {
+        "text": "Mail delivery stops Monday.",
+        "expected": false
+      },
+      {
+        "text": "No payment is required.",
+        "expected": false
+      },
+      {
+        "text": "Report cards are mailed home.",
+        "expected": false
+      },
+      {
+        "text": "Mail delivery will stop.",
+        "expected": false
+      },
+      {
+        "text": "No fee is required.",
+        "expected": false
+      }
+    ],
+    "not": [
+      {
+        "text": "You do not have to pay.",
+        "hasDoNot": true,
+        "hasAsk": false
+      },
+      {
+        "text": "Do not pay.",
+        "hasDoNot": true,
+        "hasAsk": false
+      },
+      {
+        "text": "You can't come in.",
+        "hasDoNot": true,
+        "hasAsk": false
+      },
+      {
+        "text": "Never call.",
+        "hasDoNot": true,
+        "hasAsk": false
+      },
+      {
+        "text": "No food allowed.",
+        "hasDoNot": true,
+        "hasAsk": false
+      },
+      {
+        "text": "Avoid the stairs.",
+        "hasDoNot": true,
+        "hasAsk": true
+      },
+      {
+        "text": "Come without a coat.",
+        "hasDoNot": true,
+        "hasAsk": false
+      },
+      {
+        "text": "Call unless you are sick.",
+        "hasDoNot": true,
+        "hasAsk": true
+      },
+      {
+        "text": "Everyone except Sam may go.",
+        "hasDoNot": true,
+        "hasAsk": false
+      },
+      {
+        "text": "Stop at the desk.",
+        "hasDoNot": true,
+        "hasAsk": false
+      }
+    ],
+    "phone": [
+      {
+        "text": "Call 555-0142.",
+        "hasPhone": true
+      },
+      {
+        "text": "Fax 555-0143.",
+        "hasPhone": true
+      },
+      {
+        "text": "Call us at (555) 555-0160.",
+        "hasPhone": true
+      },
+      {
+        "text": "Account number 1234567890.",
+        "hasPhone": false
+      },
+      {
+        "text": "Account number (555) 555-0160.",
+        "hasPhone": false
+      },
+      {
+        "text": "Case number 555-0142.",
+        "hasPhone": false
+      },
+      {
+        "text": "Reference AB-555-0142.",
+        "hasPhone": false
+      },
+      {
+        "text": "Claim number 555-0142.",
+        "hasPhone": false
+      },
+      {
+        "text": "Invoice number 1234567890.",
+        "hasPhone": false
+      }
+    ],
+    "dates": [
+      {
+        "text": "The meeting is 5 January 2027.",
+        "hasDate": true,
+        "help": "Tuesday, January 5, 2027. in 11 days."
+      },
+      {
+        "text": "The meeting is 2027-01-05.",
+        "hasDate": true,
+        "help": "Tuesday, January 5, 2027. in 11 days."
+      },
+      {
+        "text": "The date is 02/30/2027.",
+        "hasDate": true,
+        "help": "This date does not exist. Call to check."
+      },
+      {
+        "text": "Take 1/2 tablet daily.",
+        "hasDate": false
+      },
+      {
+        "text": "Room 1/2 is upstairs.",
+        "hasDate": false
+      },
+      {
+        "text": "Dose: 1/2 tablet.",
+        "hasDate": false
+      },
+      {
+        "text": "Room 1/2 and 1/2 tablet.",
+        "hasDate": false
+      },
+      {
+        "text": "The meeting is 31 February 2027.",
+        "hasDate": true,
+        "help": "This date does not exist. Call to check."
+      },
+      {
+        "text": "The meeting is 13/01/2027.",
+        "hasDate": false
+      },
+      {
+        "text": "The meeting is 2027-13-05.",
+        "hasDate": false
+      }
+    ]
+  },
+  "help": {
+    "removedSingles": [
+      "fine",
+      "hearing",
+      "motion",
+      "checking",
+      "collection",
+      "balance",
+      "sign",
+      "approved",
+      "account",
+      "bank",
+      "notice",
+      "statement",
+      "payment",
+      "charge",
+      "fee",
+      "credit",
+      "debit",
+      "deposit",
+      "damage",
+      "rent",
+      "lease"
+    ],
+    "added": {
+      "Execute the document.": "Execute means to sign and complete a document.",
+      "A lien was placed on the home.": "Lien means a legal claim on property until a debt is paid.",
+      "Each party must sign.": "Party can mean a person or group in a legal case or a group of people at a gathering.",
+      "Interest will accrue daily.": "Accrue means to add up over time.",
+      "You signed a waiver.": "Waiver means a written choice to give up a right or requirement.",
+      "The court ordered a garnishment.": "Garnishment means a court order that takes money from pay or an account to pay a debt.",
+      "The bank started foreclosure.": "Foreclosure means the process of taking a home because the loan was not paid.",
+      "You must vacate by Friday.": "Vacate can mean to leave a home or property or to cancel a court decision.",
+      "This is pursuant to the order.": "Pursuant to means under or following a rule or law.",
+      "The test shows a negative result.": "Negative result means the test did not find it.",
+      "The test shows a positive result.": "Positive result means the test found it.",
+      "Your discharge is set for Monday.": "Discharge can mean to let a patient leave the hospital or to end a debt.",
+      "Bring the minor to the visit.": "Minor means a person under 18.",
+      "The court imposed a fine of $50.": "A fine of means money paid as a penalty.",
+      "A court hearing is set for Monday.": "Court hearing means a meeting where a decision is reviewed or made.",
+      "The tenant will file a motion.": "File a motion means ask a judge to decide something.",
+      "Use the checking account.": "Checking account means a bank account used for daily payments.",
+      "It went to a collection agency.": "Collection agency means a business that asks for unpaid money for someone else.",
+      "The balance due is $20.": "Balance due means the amount still to pay."
+    },
+    "everydayNoHelp": {
+      "You are fine.": true,
+      "We are hearing you.": true,
+      "She made a motion with her hand.": true,
+      "I am checking the mail.": true,
+      "The collection was beautiful.": true,
+      "He kept his balance.": true,
+      "Please sign here.": true,
+      "The plan was approved.": true
+    },
+    "notNear": {
+      "This is not a lien.": "The word lien means a legal claim on property until a debt is paid.",
+      "We do not have a court hearing.": "The word court hearing means a meeting where a decision is reviewed or made.",
+      "You are not a minor.": "The word minor means a person under 18."
+    },
+    "maxShown": 3,
+    "datesFirstText": "Pay by January 8, 2027. Please remit the balance due to the firm.",
+    "moreHelpLabel": "More help",
+    "minPx": 24
+  }
+}

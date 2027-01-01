@@ -1,0 +1,609 @@
+{
+  "today": "2026-12-26",
+  "dates": [
+    {
+      "name": "two dates named",
+      "today": "2026-12-26",
+      "text": "Dates: January 5, 2027 and January 7, 2027.",
+      "help": [
+        "January 5, 2027 is a Tuesday, in 10 days.",
+        "January 7, 2027 is a Thursday, in 12 days."
+      ],
+      "noHelp": "Call to check"
+    },
+    {
+      "name": "single future",
+      "today": "2026-12-26",
+      "text": "Pay by January 5, 2027.",
+      "help": [
+        "January 5, 2027 is a Tuesday, in 10 days."
+      ]
+    },
+    {
+      "name": "today",
+      "today": "2027-01-05",
+      "text": "The meeting is January 5, 2027.",
+      "help": [
+        "January 5, 2027 is a Tuesday, today."
+      ]
+    },
+    {
+      "name": "past capital T",
+      "today": "2027-01-06",
+      "text": "The meeting was January 5, 2027.",
+      "help": [
+        "January 5, 2027 is a Tuesday. This day has passed."
+      ]
+    },
+    {
+      "name": "within 30 days no sum",
+      "today": "2026-12-26",
+      "text": "Please reply within 30 days.",
+      "help": [
+        "NO_DATE_SUM"
+      ],
+      "markDate": true,
+      "noHelp": "Call to check|after December|January \\d"
+    },
+    {
+      "name": "within thirty-five days no sum",
+      "today": "2026-12-26",
+      "text": "Reply within thirty-five days.",
+      "markDate": true,
+      "noHelp": "Call to check|35 days|5 days|January \\d"
+    },
+    {
+      "name": "case number not date",
+      "text": "Case No. 12/8/2026",
+      "markDate": false,
+      "noHelp": "\\d{4}"
+    },
+    {
+      "name": "account not date",
+      "text": "Account 12/8/2026",
+      "markDate": false,
+      "noHelp": "\\d{4}"
+    },
+    {
+      "name": "reference not date",
+      "text": "Reference: 12/8/2026",
+      "markDate": false,
+      "noHelp": "\\d{4}"
+    },
+    {
+      "name": "order not date",
+      "text": "Order No. 01/05/2027",
+      "markDate": false,
+      "noHelp": "\\d{4}"
+    },
+    {
+      "name": "blood pressure not date",
+      "text": "Blood pressure 12/8",
+      "markDate": false,
+      "noHelp": "January|Tuesday"
+    },
+    {
+      "name": "missing year",
+      "today": "2026-12-26",
+      "text": "The meeting is January 5.",
+      "help": [
+        "The year is not written."
+      ]
+    },
+    {
+      "name": "impossible date",
+      "today": "2026-12-26",
+      "text": "The meeting is February 30, 2027.",
+      "help": [
+        "This date does not exist. Call to check."
+      ]
+    }
+  ],
+  "pdf": {
+    "enabled": false,
+    "message": "I can't read PDF files yet. Ask someone to help you copy the letter.",
+    "openExtensions": [
+      "txt"
+    ]
+  },
+  "careful": {
+    "intro": "Some letters are tricks. Before you pay, or share a password or code, ask someone you trust.",
+    "done": "Some letters are tricks. Before you pay, or share a password or code, ask someone you trust.",
+    "strong": [
+      "Buy gift cards today to pay the fine.",
+      "Pay this bill with Google Play gift cards.",
+      "Send us $500 in Bitcoin right now.",
+      "Pay the fee in cryptocurrency today.",
+      "Move your savings into a safe account.",
+      "Read the code to me over the phone.",
+      "Text us the PIN for your card.",
+      "Send your password to this email address.",
+      "Let our technician connect to your computer.",
+      "Allow remote access to your computer now.",
+      "Do not tell anyone about this payment.",
+      "Keep this secret from your family.",
+      "Please read out the six-digit code to me.",
+      "Send the verification code to this number.",
+      "Pay with Apple gift cards at the store."
+    ],
+    "ordinary": [
+      "Your password is due for a change.",
+      "Enter your PIN at the ATM.",
+      "Please wire the payment to our bank.",
+      "Use Zelle to pay this bill.",
+      "This is a virus alert.",
+      "A warrant is out for your arrest.",
+      "You won a prize. Send a fee.",
+      "Transfer your money to a new account.",
+      "Never share your password.",
+      "Do not give your PIN to anyone.",
+      "The technician repaired the printer.",
+      "The code on the door is 1234.",
+      "Keep the receipt in a safe place.",
+      "Buy a gift for your mother.",
+      "We share a computer in the office.",
+      "Call us if you have questions.",
+      "Your account is locked.",
+      "Your card number is on your statement.",
+      "Give us a call.",
+      "The secret garden is open."
+    ]
+  },
+  "splits": [
+    {
+      "input": "Ask for Lt.\nBrown",
+      "parts": [
+        "Ask for Lt. Brown"
+      ]
+    },
+    {
+      "input": "If your temp.\ngoes above 101.5",
+      "parts": [
+        "If your temp. goes above 101.5"
+      ]
+    },
+    {
+      "input": "Do not turn off\nyour computer.",
+      "parts": [
+        "Do not turn off your computer."
+      ]
+    },
+    {
+      "input": "Ask for Rev.\nSmith",
+      "parts": [
+        "Ask for Rev. Smith"
+      ]
+    },
+    {
+      "input": "Ask for Hon.\nLee",
+      "parts": [
+        "Ask for Hon. Lee"
+      ]
+    },
+    {
+      "input": "Ask for Prof.\nNg",
+      "parts": [
+        "Ask for Prof. Ng"
+      ]
+    },
+    {
+      "input": "Ask for Sgt.\nDiaz",
+      "parts": [
+        "Ask for Sgt. Diaz"
+      ]
+    },
+    {
+      "input": "Ask for Capt.\nFord",
+      "parts": [
+        "Ask for Capt. Ford"
+      ]
+    },
+    {
+      "input": "Ask for Gov.\nWest",
+      "parts": [
+        "Ask for Gov. West"
+      ]
+    },
+    {
+      "input": "Send Attn.\nBilling",
+      "parts": [
+        "Send Attn. Billing"
+      ]
+    },
+    {
+      "input": "Call Hosp.\nDesk",
+      "parts": [
+        "Call Hosp. Desk"
+      ]
+    },
+    {
+      "input": "Wait one mo.\nmore",
+      "parts": [
+        "Wait one mo. more"
+      ]
+    },
+    {
+      "input": "Go to St.\nAnn",
+      "parts": [
+        "Go to St. Ann"
+      ]
+    },
+    {
+      "input": "Climb Mt.\nRainier",
+      "parts": [
+        "Climb Mt. Rainier"
+      ]
+    },
+    {
+      "input": "Buy 5 lbs.\nof rice",
+      "parts": [
+        "Buy 5 lbs. of rice"
+      ]
+    },
+    {
+      "input": "Ask for J.\nSmith",
+      "parts": [
+        "Ask for J. Smith"
+      ]
+    },
+    {
+      "input": "First line\n\nSecond line.",
+      "parts": [
+        "First line",
+        "Second line."
+      ]
+    },
+    {
+      "input": "Bring these:\n- a\n- b",
+      "parts": [
+        "Bring these:",
+        "- a",
+        "- b"
+      ]
+    },
+    {
+      "input": "First sentence.\nSecond sentence.",
+      "parts": [
+        "First sentence.",
+        "Second sentence."
+      ]
+    },
+    {
+      "input": "Notice of Review\n\nThis is the body.",
+      "parts": [
+        "Notice of Review",
+        "This is the body."
+      ]
+    },
+    {
+      "input": "Notice of Review\nDear Pat,\nThis is the body.",
+      "parts": [
+        "Notice of Review",
+        "Dear Pat,",
+        "This is the body."
+      ]
+    },
+    {
+      "input": "Notice of Review\nThis is the body.",
+      "parts": [
+        "Notice of Review This is the body."
+      ]
+    }
+  ],
+  "marks": {
+    "requests": [
+      "Arrive by noon.",
+      "Drink water before the test.",
+      "Initial each page.",
+      "Mark the box.",
+      "Dispute the charge in writing.",
+      "Remove the old sticker.",
+      "Put the form in the envelope.",
+      "Set up an account online.",
+      "Continue taking the medicine.",
+      "We still need your address.",
+      "Report cards go home."
+    ],
+    "requestsFalse": [
+      "Report cards go home.",
+      "Mail delivery stops Monday.",
+      "No payment is required."
+    ],
+    "notTrue": [
+      "We discontinue the old plan.",
+      "Please refrain from smoking.",
+      "I dont know.",
+      "I cant come.",
+      "No food allowed.",
+      "Never call."
+    ],
+    "notFalse": [
+      "Ref No. 12345",
+      "Case No. 12345",
+      "No. 4",
+      "The notice is here."
+    ],
+    "dates": [
+      "Call within 12 hrs.",
+      "Reply w/in 15 days.",
+      "Wait fourteen days.",
+      "Reply within thirty-five days."
+    ]
+  },
+  "screens": {
+    "introNotice": "I may miss some marks. Read every part.",
+    "moreHelpButton": "More help",
+    "helpScreen": "help-screen",
+    "helpList": "help-screen-list",
+    "backButton": "Back to the letter",
+    "wholeDuplicate": "We will call you.\nPlease wait.\nWe will call you.",
+    "wholeDuplicateTargetPart": 3
+  },
+  "wrap": {
+    "from": 24,
+    "to": 80
+  },
+  "words": {
+    "removedSingles": [
+      "served",
+      "minor",
+      "patient",
+      "discharge",
+      "attention",
+      "file",
+      "wire",
+      "pin",
+      "premium",
+      "outstanding",
+      "extension",
+      "claim",
+      "exhibit",
+      "appeal",
+      "benefits",
+      "execute",
+      "network",
+      "provider",
+      "coverage",
+      "party",
+      "remit",
+      "remittance",
+      "invoice",
+      "billing",
+      "overdue",
+      "installment",
+      "principal",
+      "interest",
+      "apr",
+      "autopay",
+      "receipt",
+      "transaction",
+      "refund",
+      "surcharge",
+      "adjustment",
+      "delinquent",
+      "payable",
+      "subtotal",
+      "tax",
+      "deduction",
+      "eligibility",
+      "eligible",
+      "ineligible",
+      "income",
+      "household",
+      "verification",
+      "verify",
+      "document",
+      "application",
+      "renewal",
+      "determination",
+      "dependent",
+      "enrollment",
+      "referral",
+      "denial",
+      "pending",
+      "policy",
+      "adjuster",
+      "exclusion",
+      "rider",
+      "insured",
+      "termination",
+      "lapse",
+      "prescription",
+      "pharmacy",
+      "dosage",
+      "refill",
+      "physician",
+      "clinic",
+      "urgent",
+      "surgery",
+      "pre-op",
+      "post-op",
+      "diagnosis",
+      "treatment",
+      "therapy",
+      "laboratory",
+      "radiology",
+      "appointment",
+      "reschedule",
+      "cancellation",
+      "follow-up",
+      "tenant",
+      "landlord",
+      "inspection",
+      "maintenance",
+      "utilities",
+      "occupancy",
+      "sublease",
+      "move-out",
+      "appliance",
+      "plumbing",
+      "summons",
+      "complaint",
+      "jury",
+      "witness",
+      "evidence",
+      "judgment",
+      "probation",
+      "penalty",
+      "restitution",
+      "custody",
+      "respondent",
+      "petitioner",
+      "docket",
+      "filing",
+      "serve",
+      "savings",
+      "withdrawal",
+      "overdraft",
+      "fraud",
+      "dispute",
+      "loan",
+      "lender",
+      "borrower",
+      "mortgage",
+      "recipient",
+      "reference",
+      "authorization",
+      "confirmation",
+      "extension",
+      "tty",
+      "attn",
+      "enclosed",
+      "deadline",
+      "waiver",
+      "vacate",
+      "execute",
+      "party"
+    ],
+    "phrases": [
+      "amount due",
+      "late fee",
+      "past due",
+      "due date",
+      "minimum payment",
+      "finance charge",
+      "grace period",
+      "collection agency",
+      "case number",
+      "claim number",
+      "prior authorization",
+      "effective date",
+      "explanation of benefits",
+      "physical therapy",
+      "notice to vacate",
+      "security deposit",
+      "renters insurance",
+      "jury duty",
+      "default judgment",
+      "routing number",
+      "wire transfer",
+      "insufficient funds",
+      "interest rate",
+      "credit union",
+      "joint account",
+      "verify your identity",
+      "one-time code",
+      "verification code",
+      "balance due",
+      "a fine of",
+      "court hearing",
+      "file a motion",
+      "checking account",
+      "negative result",
+      "positive result",
+      "pursuant to",
+      "insurance premium",
+      "file an appeal",
+      "past due balance",
+      "out-of-pocket",
+      "in-network",
+      "out-of-network"
+    ],
+    "singles": [
+      "plaintiff",
+      "defendant",
+      "subpoena",
+      "affidavit",
+      "notarized",
+      "garnishment",
+      "foreclosure",
+      "escrow",
+      "arrears",
+      "deductible",
+      "coinsurance",
+      "copay",
+      "insurer",
+      "beneficiary",
+      "recertify",
+      "anesthesia",
+      "vaccination",
+      "eviction",
+      "lien",
+      "accrue"
+    ],
+    "entries": {
+      "amount due": "She paid the amount that was due.",
+      "late fee": "The train was late, and the fee was small.",
+      "past due": "The past was hard, but the rent is due.",
+      "due date": "The date is due to change.",
+      "minimum payment": "The minimum was small and the payment was late.",
+      "finance charge": "He studied finance and paid the charge.",
+      "grace period": "She said grace and the period ended.",
+      "collection agency": "The collection of stamps was fun and the group called.",
+      "case number": "The case was closed and the number changed.",
+      "claim number": "She made a claim for the number.",
+      "prior authorization": "The prior owner gave authorization.",
+      "effective date": "The effect was small and the date changed.",
+      "explanation of benefits": "The explanation of the plan was short.",
+      "physical therapy": "The physical exam was fine and therapy helped.",
+      "notice to vacate": "The notice was sent and they plan to vacate.",
+      "security deposit": "Security was called and the deposit was paid.",
+      "renters insurance": "The renters met and insurance was discussed.",
+      "jury duty": "The jury was out and duty called.",
+      "default judgment": "The default setting gave a judgment.",
+      "routing number": "The route changed and the number was wrong.",
+      "wire transfer": "The wire was cut and the transfer stopped.",
+      "insufficient funds": "The funds were insufficient.",
+      "interest rate": "He showed interest in the rate.",
+      "credit union": "She gave credit to the union.",
+      "joint account": "The joint was sore and the account was closed.",
+      "verify your identity": "Please verify your address and identity.",
+      "one-time code": "One time the code worked.",
+      "verification code": "The verification failed and the code expired.",
+      "balance due": "The balance was due yesterday.",
+      "a fine of": "It is a fine day for a walk.",
+      "court hearing": "The court was quiet and the hearing started.",
+      "file a motion": "The file is in a folder and the motion passed.",
+      "checking account": "She is checking her bank account.",
+      "negative result": "The test was negative and the result came.",
+      "positive result": "Be positive about the result.",
+      "pursuant to": "The pursuit ended at the store.",
+      "insurance premium": "Insurance is important and the premium is high.",
+      "file an appeal": "The file is in the office and the appeal failed.",
+      "past due balance": "The past was due, and the balance was paid.",
+      "out-of-pocket": "The pocket of his coat was out of style.",
+      "in-network": "The network was in the building.",
+      "out-of-network": "The team was out of network coverage.",
+      "plaintiff": "The plaintive song played on the radio.",
+      "defendant": "The defender blocked the goal.",
+      "subpoena": "The submarine sank slowly.",
+      "affidavit": "The office filed a form.",
+      "notarized": "The notary public stamped the form.",
+      "garnishment": "The garnish on the salad was parsley.",
+      "foreclosure": "The forest was closed for winter.",
+      "escrow": "The scroll was old and rare.",
+      "arrears": "The arrows pointed north.",
+      "deductible": "The deduction was small.",
+      "coinsurance": "The coins were in the jar.",
+      "copay": "The copier broke again.",
+      "insurer": "The sure thing was easy.",
+      "beneficiary": "The benefit concert was fun.",
+      "recertify": "The certificate is on the wall.",
+      "anesthesia": "The aesthetic of the room was calm.",
+      "vaccination": "The vacation was relaxing.",
+      "eviction": "The evidence was clear.",
+      "lien": "The lion slept in the shade.",
+      "accrue": "The crew arrived early."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "saveErrorText": "This setting could not be saved. It will be lost when you close the app.",
+  "switchTruth": {
+    "turnOff": {
+      "before": true,
+      "patch": false,
+      "after": false,
+      "saveFailed": true,
+      "checkStops": true
+    },
+    "turnOn": {
+      "before": false,
+      "patch": true,
+      "after": true,
+      "saveFailed": true,
+      "checkStarts": true
+    }
+  },
+  "announcement": {
+    "id": "fraud-text",
+    "role": "status",
+    "ariaLive": "polite",
+    "ariaAtomic": "true"
+  }
+}

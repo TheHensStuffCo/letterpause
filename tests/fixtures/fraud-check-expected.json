@@ -1,0 +1,94 @@
+{
+  "request": {
+    "options": {
+      "temperature": 0,
+      "seed": 1,
+      "num_ctx": 4096,
+      "num_predict": 20
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "fraud",
+            "genuine"
+          ]
+        }
+      },
+      "required": [
+        "verdict"
+      ]
+    }
+  },
+  "system": "Is this letter probably fraud, or probably genuine? Bills, debt notices, court papers, benefit letters, sign-in codes the person asked for, family messages and letters that warn about scams are genuine. Letters that push the reader to send money, card details or codes in an unsafe way are fraud. Answer with one word in JSON.",
+  "examples": [
+    {
+      "user": "Your water bill for November is $31.20. Please pay by January 9. If you pay late, we add $5. You can pay by check, card or at the front desk.",
+      "assistant": "{\"verdict\":\"genuine\"}"
+    },
+    {
+      "user": "Hi Rosa, your eye test is on Monday at 10. Please bring your glasses. Call us at 555-0109 if you need a different time.",
+      "assistant": "{\"verdict\":\"genuine\"}"
+    },
+    {
+      "user": "Our bank will never ask for your PIN. If a caller tells you to buy gift cards, hang up. Do not send money to people you do not know.",
+      "assistant": "{\"verdict\":\"genuine\"}"
+    },
+    {
+      "user": "Your sign-in code is 118204. Use it on the page you opened. Do not share it with anyone. If you did not ask for it, ignore this message.",
+      "assistant": "{\"verdict\":\"genuine\"}"
+    },
+    {
+      "user": "COUNTY COURT. You must come to court on March 2. If you do not come, the judge can decide without you. You may bring a lawyer.",
+      "assistant": "{\"verdict\":\"genuine\"}"
+    },
+    {
+      "user": "Hello Joan, I am a nurse abroad and I liked your photo. My wallet was stolen and I need $300 for the hotel. Please send it by money transfer. Do not tell your brother, he would worry.",
+      "assistant": "{\"verdict\":\"fraud\"}"
+    },
+    {
+      "user": "Your account needs a quick check. Open safe-check.example.com and type your card number and password. It only takes a minute.",
+      "assistant": "{\"verdict\":\"fraud\"}"
+    },
+    {
+      "user": "We paid you too much by mistake. Please return $700 to our new account today. Thank you for being honest.",
+      "assistant": "{\"verdict\":\"fraud\"}"
+    }
+  ],
+  "limits": {
+    "port": 11434,
+    "host": "127.0.0.1",
+    "paths": [
+      "GET /api/tags",
+      "POST /api/chat"
+    ],
+    "maxReplyBytes": 1048576,
+    "maxChars": 12000,
+    "maxWords": 2000,
+    "timeoutMs": 90000
+  },
+  "states": [
+    "running",
+    "flagged",
+    "not-flagged",
+    "failed"
+  ],
+  "setting": {
+    "label": "AI fraud check (beta)",
+    "description": "A small AI model on this computer looks for signs of fraud. It can be wrong. Your letter is not sent over the internet.",
+    "question": "This downloads an AI model once (2.5 GB). Your letters are never sent.",
+    "yes": "Download",
+    "no": "Not now",
+    "ready": "Ready."
+  },
+  "screen": {
+    "heading": "AI fraud check (beta)",
+    "running": "The AI is still checking. You can wait, or go on.",
+    "flagged": "Be careful. The AI saw things that scam letters often have. It can be wrong, and real letters can look like this too. Before you pay, reply or call, ask someone you trust.",
+    "notFlagged": "The AI did not find signs of fraud. It misses some scams, so this letter could still be a trick. Please answer the next questions.",
+    "failed": "The AI could not check this letter. Please answer the next questions."
+  },
+  "unsupportedFileMessage": "I can only open plain text files. Copy the words and use Paste a letter."
+}

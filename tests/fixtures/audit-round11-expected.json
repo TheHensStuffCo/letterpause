@@ -1,0 +1,13 @@
+{
+  "name": "Letterpause",
+  "lowerName": "letterpause",
+  "tagline": "Read a letter one part at a time, with reminders about common tricks.",
+  "pasteTimeoutMessage": "The letter could not be pasted. Please try again.",
+  "oldNames": [
+    "Part by Part",
+    "part-by-part",
+    "partbypart",
+    "What is this asking me",
+    "what-is-this-asking"
+  ]
+}

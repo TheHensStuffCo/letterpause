@@ -1,0 +1,123 @@
+{
+  "round": "audit2",
+  "changed": {
+    "parts": [
+      "42-own-16-church"
+    ],
+    "marks": [
+      "04-no-action",
+      "06-conflicting-dates",
+      "10-prompt-injection",
+      "17-audit-L1-lakeside",
+      "18-audit-L2-county-benefits",
+      "19-audit-L3-oak-dental",
+      "20-audit-L4-greenfield",
+      "21-audit-L5-city-water",
+      "22-audit-L6-riverside",
+      "23-audit-L7-superior-court",
+      "24-audit-L8-bank-security",
+      "25-audit-L9-bright-path",
+      "29-own-03-preop",
+      "30-own-04-utility-shutoff",
+      "31-own-05-college-plan",
+      "32-own-06-library",
+      "34-own-08-food-bank",
+      "35-own-09-credit-union",
+      "36-own-10-eob",
+      "37-own-11-dmv-renewal",
+      "38-own-12-vet-reminder",
+      "39-own-13-recall",
+      "41-own-15-hoa",
+      "42-own-16-church",
+      "44-own-18-parking",
+      "45-own-19-alumni",
+      "46-own-20-studentloan"
+    ],
+    "help": [
+      "01-medical-bill",
+      "02-benefits-notice-10-days",
+      "04-no-action",
+      "05-no-date",
+      "06-conflicting-dates",
+      "07-business-days",
+      "08-late-notice-past",
+      "09-may-and-must",
+      "10-prompt-injection",
+      "11-two-page-benefits",
+      "13-unclear-date-tty",
+      "14-conflicting-amounts",
+      "15-missing-start",
+      "17-audit-L1-lakeside",
+      "18-audit-L2-county-benefits",
+      "21-audit-L5-city-water",
+      "22-audit-L6-riverside",
+      "23-audit-L7-superior-court",
+      "24-audit-L8-bank-security",
+      "28-own-02-rent-change",
+      "30-own-04-utility-shutoff",
+      "31-own-05-college-plan",
+      "32-own-06-library",
+      "34-own-08-food-bank",
+      "35-own-09-credit-union",
+      "36-own-10-eob",
+      "37-own-11-dmv-renewal",
+      "39-own-13-recall",
+      "40-own-14-gym",
+      "41-own-15-hoa",
+      "42-own-16-church",
+      "43-own-17-subscription",
+      "44-own-18-parking",
+      "46-own-20-studentloan"
+    ],
+    "careful": [
+      {
+        "name": "35-own-09-credit-union",
+        "old": {
+          "show": false,
+          "parts": []
+        },
+        "now": [
+          3
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "markAddedAcrossLetters": {
+    "Has a 'not' in it. Read with care.": 31,
+    "May ask you to do something": 6,
+    "Money": 1
+  },
+  "markRemovedAcrossLetters": {
+    "Says do not": 20
+  },
+  "specChanges": [
+    {
+      "case": "Avoid the stairs.",
+      "changed": "hasAsk false -> true",
+      "why": "Point 5 lists avoid as a command verb that gets the May ask mark."
+    },
+    {
+      "case": "Call unless you are sick.",
+      "changed": "hasAsk false -> true",
+      "why": "Point 5 says unless you gets the May ask mark."
+    },
+    {
+      "case": "Wire transfer anchor plus fixed four mark names",
+      "changed": "no fixture answer changed manually",
+      "why": "The pre-fix expected file was regenerated from the engine after all points; every difference is listed in changed."
+    },
+    {
+      "case": "Due/date count and PDF/split cases",
+      "changed": "no expected answer changed",
+      "why": "Pre-fix answers held."
+    }
+  ],
+  "reasons": {
+    "parts": "Table rows are now separate parts (42-own-16-church: Contributions, Pledge, No further action).",
+    "marks": "Says do not renamed to Has a 'not' in it. Read with care., command/unless/or else/right to/is due/we need/you have to rules, phone exclusions, new dates.",
+    "help": "Everyday single-word entries removed, phrase and legal/medical entries added, The word wording near a not, and three visible lines plus More help.",
+    "careful": "Any mention of password is now a careful cause (35-own-09-credit-union)."
+  },
+  "specFile": "tests/fixtures/audit-round2-expected.json"
+}

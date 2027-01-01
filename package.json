@@ -1,0 +1,73 @@
+{
+  "name": "letterpause",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Letterpause: shows a letter in its own words, one part at a time, and reads it aloud only when asked.",
+  "author": {
+    "name": "The HensStuff Co",
+    "email": "devrequest@thekacklinghens.com"
+  },
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "explain": "node scripts/explain.js",
+    "get:engine": "node scripts/get-engine.js",
+    "dist:win": "node scripts/get-engine.js && electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "HensStuffCo.Letterpause",
+    "productName": "Letterpause",
+    "copyright": "Copyright © 2026 The HensStuff Co",
+    "artifactName": "Letterpause-Setup-${version}.${ext}",
+    "asar": true,
+    "publish": [],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "LICENSE",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "vendor/engine",
+        "to": "engine"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "include": "build/installer.nsh",
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Letterpause",
+      "uninstallDisplayName": "Letterpause 0.1.0-beta.1",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    }
+  }
+}

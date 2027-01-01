@@ -1,0 +1,63 @@
+{
+  "round": "audit3",
+  "changed": {
+    "error": [],
+    "parts": [
+      "17-audit-L1-lakeside",
+      "30-own-04-utility-shutoff",
+      "32-own-06-library",
+      "36-own-10-eob",
+      "37-own-11-dmv-renewal",
+      "38-own-12-vet-reminder",
+      "39-own-13-recall",
+      "40-own-14-gym",
+      "41-own-15-hoa",
+      "42-own-16-church",
+      "43-own-17-subscription",
+      "44-own-18-parking",
+      "45-own-19-alumni",
+      "46-own-20-studentloan"
+    ],
+    "marks": [
+      "17-audit-L1-lakeside",
+      "30-own-04-utility-shutoff",
+      "32-own-06-library",
+      "36-own-10-eob",
+      "37-own-11-dmv-renewal",
+      "38-own-12-vet-reminder",
+      "39-own-13-recall",
+      "40-own-14-gym",
+      "41-own-15-hoa",
+      "42-own-16-church",
+      "43-own-17-subscription",
+      "44-own-18-parking",
+      "45-own-19-alumni",
+      "46-own-20-studentloan"
+    ],
+    "help": [
+      "17-audit-L1-lakeside",
+      "30-own-04-utility-shutoff",
+      "32-own-06-library",
+      "36-own-10-eob",
+      "37-own-11-dmv-renewal",
+      "38-own-12-vet-reminder",
+      "39-own-13-recall",
+      "40-own-14-gym",
+      "41-own-15-hoa",
+      "42-own-16-church",
+      "43-own-17-subscription",
+      "44-own-18-parking",
+      "45-own-19-alumni",
+      "46-own-20-studentloan"
+    ],
+    "careful": [],
+    "warnings": []
+  },
+  "reasons": {
+    "error": "PDF reading is off; PDF fixtures return pdf_disabled (point 2).",
+    "parts": "Line breaks only start a new part after blank, list/table, or real sentence end, plus greeting; joined parts may differ widths (point 5).",
+    "marks": "Date context exclusions, new request/not/time marks, no date sums (points 1 and 7).",
+    "help": "Date sums removed; weekday/date/day-difference lines; hard words reduced to 62 safe entries (points 1 and 4).",
+    "careful": "Only strong signs trigger careful (point 3)."
+  }
+}

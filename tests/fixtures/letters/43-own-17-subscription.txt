@@ -1,0 +1,10 @@
+CloudNote Subscription
+Renewal Notice
+Date: June 2, 2027
+Account: CN-7741
+Plan: Personal ($8.99 per month)
+
+Your plan will renew on June 18, 2027.
+You will be charged $8.99 each month.
+You may cancel anytime before June 17, 2027.
+To cancel, email help@cloudnote.test or call 555-0148.

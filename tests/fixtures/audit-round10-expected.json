@@ -1,0 +1,241 @@
+{
+  "wordParagraphs": [
+    {
+      "name": "Word paragraphs with no periods",
+      "input": "Do not take ibuprofen, aspirin or any other pain medicine you have at home\nTake Tylenol for pain\nCall us if you have questions.",
+      "paragraphParts": [
+        "Do not take ibuprofen, aspirin or any other pain medicine you have at home",
+        "Take Tylenol for pain",
+        "Call us if you have questions."
+      ],
+      "lineParts": [
+        "Do not take ibuprofen, aspirin or any other pain medicine you have at home Take Tylenol for pain",
+        "Call us if you have questions."
+      ]
+    },
+    {
+      "name": "Word paragraphs with periods",
+      "input": "Your visit is on Friday.\nPlease bring your insurance card.\nCall us if you have questions.",
+      "paragraphParts": [
+        "Your visit is on Friday.",
+        "Please bring your insurance card.",
+        "Call us if you have questions."
+      ],
+      "lineParts": [
+        "Your visit is on Friday.",
+        "Please bring your insurance card. Call us if you have questions."
+      ]
+    },
+    {
+      "name": "Word line ending in to",
+      "input": "Please give this note to\nTake a seat outside.\nCall us if you need help.",
+      "paragraphParts": [
+        "Please give this note to",
+        "Take a seat outside.",
+        "Call us if you need help."
+      ],
+      "lineParts": [
+        "Please give this note to Take a seat outside.",
+        "Call us if you need help."
+      ]
+    },
+    {
+      "name": "Word line ending in on",
+      "input": "Please write the date on\nTake a seat outside.\nCall us if you need help.",
+      "paragraphParts": [
+        "Please write the date on",
+        "Take a seat outside.",
+        "Call us if you need help."
+      ],
+      "lineParts": [
+        "Please write the date on Take a seat outside.",
+        "Call us if you need help."
+      ]
+    },
+    {
+      "name": "Word line ending in before",
+      "input": "Please come home before\nTake a seat outside.\nCall us if you need help.",
+      "paragraphParts": [
+        "Please come home before",
+        "Take a seat outside.",
+        "Call us if you need help."
+      ],
+      "lineParts": [
+        "Please come home before Take a seat outside.",
+        "Call us if you need help."
+      ]
+    },
+    {
+      "name": "Word line ending in for",
+      "input": "Please ask at the desk for\nTake a seat outside.\nCall us if you need help.",
+      "paragraphParts": [
+        "Please ask at the desk for",
+        "Take a seat outside.",
+        "Call us if you need help."
+      ],
+      "lineParts": [
+        "Please ask at the desk for Take a seat outside.",
+        "Call us if you need help."
+      ]
+    },
+    {
+      "name": "Word bullet list followed by an amount",
+      "input": "- Your insurance card\n- Your photo ID\n$84.10",
+      "paragraphParts": [
+        "- Your insurance card",
+        "- Your photo ID",
+        "$84.10"
+      ],
+      "lineParts": [
+        "- Your insurance card",
+        "- Your photo ID $84.10"
+      ]
+    },
+    {
+      "name": "Word numbered list followed by an amount",
+      "input": "1. Bring your insurance card.\n2. Bring a photo ID.\n$84.10",
+      "paragraphParts": [
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID.",
+        "$84.10"
+      ],
+      "lineParts": [
+        "1. Bring your insurance card.",
+        "2. Bring a photo ID.",
+        "$84.10"
+      ]
+    },
+    {
+      "name": "Word bullet list followed by DO NOT",
+      "input": "- Bring your insurance card\n- Bring a photo ID\nDO NOT\nTake Tylenol for pain.",
+      "paragraphParts": [
+        "- Bring your insurance card",
+        "- Bring a photo ID",
+        "DO NOT",
+        "Take Tylenol for pain."
+      ],
+      "lineParts": [
+        "- Bring your insurance card",
+        "- Bring a photo ID DO NOT Take Tylenol for pain."
+      ]
+    },
+    {
+      "name": "Word numbered list followed by DO NOT",
+      "input": "1. Bring your insurance card\n2. Bring a photo ID\nDO NOT\nTake Tylenol for pain.",
+      "paragraphParts": [
+        "1. Bring your insurance card",
+        "2. Bring a photo ID",
+        "DO NOT",
+        "Take Tylenol for pain."
+      ],
+      "lineParts": [
+        "1. Bring your insurance card",
+        "2. Bring a photo ID DO NOT Take Tylenol for pain."
+      ]
+    },
+    {
+      "name": "Word heading before medicine",
+      "input": "MEDICINE\nTake 1 iron pill at bedtime.\nDo not crush it.",
+      "paragraphParts": [
+        "MEDICINE",
+        "Take 1 iron pill at bedtime.",
+        "Do not crush it."
+      ],
+      "lineParts": [
+        "MEDICINE",
+        "Take 1 iron pill at bedtime.",
+        "Do not crush it."
+      ]
+    },
+    {
+      "name": "Word heading before visit details",
+      "input": "YOUR VISIT\nYour visit is on Friday, January 8, 2027.\nPlease arrive 15 minutes early.",
+      "paragraphParts": [
+        "YOUR VISIT",
+        "Your visit is on Friday, January 8, 2027.",
+        "Please arrive 15 minutes early."
+      ],
+      "lineParts": [
+        "YOUR VISIT",
+        "Your visit is on Friday, January 8, 2027.",
+        "Please arrive 15 minutes early."
+      ]
+    }
+  ],
+  "quoted": [
+    {
+      "name": "quoted email with a single > blank line, not wrapped",
+      "input": "> Do not take ibuprofen\n>\n> Take Tylenol for pain.",
+      "parts": [
+        "> Do not take ibuprofen",
+        "> > Take Tylenol for pain."
+      ]
+    },
+    {
+      "name": "quoted email with a > > blank line, not wrapped",
+      "input": "> > Do not take ibuprofen\n> >\n> > Take Tylenol for pain.",
+      "parts": [
+        "> > Do not take ibuprofen",
+        "> > > > Take Tylenol for pain."
+      ]
+    },
+    {
+      "name": "quoted email with a single > blank line, wrapped",
+      "input": "> Do not take\n> ibuprofen.\n>\n> Take Tylenol\n> for pain.",
+      "parts": [
+        "> Do not take > ibuprofen.",
+        "> > Take Tylenol > for pain."
+      ]
+    },
+    {
+      "name": "quoted email with a > > blank line, wrapped",
+      "input": "> > Do not take\n> > ibuprofen.\n> >\n> > Take Tylenol\n> > for pain.",
+      "parts": [
+        "> > Do not take > > ibuprofen.",
+        "> > > > Take Tylenol > > for pain."
+      ]
+    }
+  ],
+  "htmlTags": [
+    {
+      "name": "paragraph tag",
+      "html": "<p>First line</p>",
+      "paragraphs": true
+    },
+    {
+      "name": "list item tag",
+      "html": "<ul><li>First line</li><li>Second line</li></ul>",
+      "paragraphs": true
+    },
+    {
+      "name": "paragraph with br",
+      "html": "<p>First line<br>second line</p>",
+      "paragraphs": true
+    },
+    {
+      "name": "Outlook plain text",
+      "html": "<p class=\"MsoPlainText\">First line</p>",
+      "paragraphs": false
+    },
+    {
+      "name": "line break tag at end",
+      "html": "<p>First line</p><br />",
+      "paragraphs": true
+    },
+    {
+      "name": "no tags",
+      "html": "First line\nSecond line",
+      "paragraphs": false
+    },
+    {
+      "name": "div only",
+      "html": "<div>First line</div>",
+      "paragraphs": false
+    },
+    {
+      "name": "empty html",
+      "html": "",
+      "paragraphs": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Alder Student Loan Services
+Annual Loan Statement
+Statement date: October 1, 2027
+Borrower: Alex Rivera
+Loan: 2019-445221
+
+Outstanding principal: $8,450.00
+Interest rate: 5.50%
+Minimum payment: $95.00
+
+Your next payment is due on November 1, 2027.
+You may change your payment date within 30 days of the statement date.
+Please log in to your account or mail your payment.
+Do not send cash.

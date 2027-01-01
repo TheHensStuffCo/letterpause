@@ -1,0 +1,400 @@
+{
+  "today": "2026-12-26",
+  "lines": [
+    {
+      "name": "do not turn off",
+      "input": "Do not turn off\nyour computer.",
+      "parts": [
+        "Do not turn off your computer."
+      ]
+    },
+    {
+      "name": "Lt",
+      "input": "Ask for Lt.\nBrown",
+      "parts": [
+        "Ask for Lt. Brown"
+      ]
+    },
+    {
+      "name": "temp",
+      "input": "If your temp.\ngoes above 101.5",
+      "parts": [
+        "If your temp. goes above 101.5"
+      ]
+    },
+    {
+      "name": "width join",
+      "input": "Please bring your\ninsurance card.",
+      "parts": [
+        "Please bring your insurance card."
+      ]
+    },
+    {
+      "name": "purposeful width split",
+      "input": "Hello.\nWorld is big.\nThis is a much longer line here.",
+      "parts": [
+        "Hello.",
+        "World is big.",
+        "This is a much longer line here."
+      ]
+    },
+    {
+      "name": "list bullets",
+      "input": "Bring these:\n- a\n- b",
+      "parts": [
+        "Bring these:",
+        "- a",
+        "- b"
+      ]
+    },
+    {
+      "name": "list numbers",
+      "input": "Bring these:\n1. First\n2. Second",
+      "parts": [
+        "Bring these:",
+        "1. First",
+        "2. Second"
+      ]
+    },
+    {
+      "name": "list letters",
+      "input": "Bring these:\na. First\nb. Second",
+      "parts": [
+        "Bring these:",
+        "a. First",
+        "b. Second"
+      ]
+    },
+    {
+      "name": "comma joins",
+      "input": "Please bring,\nID",
+      "parts": [
+        "Please bring, ID"
+      ]
+    },
+    {
+      "name": "connector the joins",
+      "input": "Send it to the\nOffice",
+      "parts": [
+        "Send it to the Office"
+      ]
+    },
+    {
+      "name": "blank blocks separate",
+      "input": "First block line one\nFirst block line two\n\nSecond block line",
+      "parts": [
+        "First block line one First block line two",
+        "Second block line"
+      ]
+    },
+    {
+      "name": "period before number no split",
+      "input": "Do not call before 9. 30 minutes is all we need.",
+      "parts": [
+        "Do not call before 9. 30 minutes is all we need."
+      ]
+    },
+    {
+      "name": "short exception paid",
+      "input": "The bill was paid. Next notice.",
+      "parts": [
+        "The bill was paid.",
+        "Next notice."
+      ]
+    },
+    {
+      "name": "short exception due",
+      "input": "It is due. Call us.",
+      "parts": [
+        "It is due.",
+        "Call us."
+      ]
+    },
+    {
+      "name": "short not exception joins",
+      "input": "The office said open. Next week is closed.",
+      "parts": [
+        "The office said open. Next week is closed."
+      ]
+    },
+    {
+      "name": "pg abbreviation",
+      "input": "See pg. 2 for details.",
+      "parts": [
+        "See pg. 2 for details."
+      ]
+    },
+    {
+      "name": "Ph abbreviation",
+      "input": "Call Ph. 555-0100 for help.",
+      "parts": [
+        "Call Ph. 555-0100 for help."
+      ]
+    },
+    {
+      "name": "incl abbreviation",
+      "input": "Bring proof, incl. 2 pay slips.",
+      "parts": [
+        "Bring proof, incl. 2 pay slips."
+      ]
+    },
+    {
+      "name": "tabs abbreviation",
+      "input": "Take 2 tabs. 3 times a day.",
+      "parts": [
+        "Take 2 tabs. 3 times a day."
+      ]
+    },
+    {
+      "name": "cap abbreviation",
+      "input": "Take 1 cap. 2 times a day.",
+      "parts": [
+        "Take 1 cap. 2 times a day."
+      ]
+    },
+    {
+      "name": "Art abbreviation",
+      "input": "See Art. 5 of the lease.",
+      "parts": [
+        "See Art. 5 of the lease."
+      ]
+    },
+    {
+      "name": "Rte abbreviation",
+      "input": "Use Rte. 9 to the clinic.",
+      "parts": [
+        "Use Rte. 9 to the clinic."
+      ]
+    },
+    {
+      "name": "Hwy abbreviation",
+      "input": "You must not use Hwy. 7.",
+      "parts": [
+        "You must not use Hwy. 7."
+      ]
+    },
+    {
+      "name": "Dist abbreviation",
+      "input": "Pay the Dist. Clerk by May 1.",
+      "parts": [
+        "Pay the Dist. Clerk by May 1."
+      ]
+    },
+    {
+      "name": "Atty abbreviation",
+      "input": "Do not mail it to the Atty. General.",
+      "parts": [
+        "Do not mail it to the Atty. General."
+      ]
+    },
+    {
+      "name": "Drs abbreviation",
+      "input": "Do not see Drs. Lee and Hall.",
+      "parts": [
+        "Do not see Drs. Lee and Hall."
+      ]
+    },
+    {
+      "name": "short word list fits",
+      "input": "We will call you.\nPlease wait.\nWe will call you.",
+      "parts": [
+        "We will call you.",
+        "Please wait.",
+        "We will call you."
+      ]
+    }
+  ],
+  "words": {
+    "removed": [
+      "a fine of",
+      "affidavit",
+      "amount due",
+      "balance due",
+      "case number",
+      "checking account",
+      "claim number",
+      "collection agency",
+      "court hearing",
+      "deductible",
+      "due date",
+      "finance charge",
+      "foreclosure",
+      "garnishment",
+      "in-network",
+      "interest rate",
+      "joint account",
+      "lien",
+      "negative result",
+      "notice to vacate",
+      "one-time code",
+      "past due",
+      "positive result",
+      "prior authorization",
+      "recertify",
+      "routing number",
+      "wire transfer"
+    ],
+    "remaining": [
+      "accrue",
+      "anesthesia",
+      "arrears",
+      "beneficiary",
+      "coinsurance",
+      "copay",
+      "credit union",
+      "default judgment",
+      "defendant",
+      "effective date",
+      "escrow",
+      "eviction",
+      "explanation of benefits",
+      "file a motion",
+      "file an appeal",
+      "grace period",
+      "insufficient funds",
+      "insurance premium",
+      "insurer",
+      "jury duty",
+      "late fee",
+      "minimum payment",
+      "notarized",
+      "out-of-network",
+      "out-of-pocket",
+      "past due balance",
+      "physical therapy",
+      "plaintiff",
+      "pursuant to",
+      "renters insurance",
+      "security deposit",
+      "subpoena",
+      "vaccination",
+      "verification code",
+      "verify your identity"
+    ],
+    "wording": "can mean",
+    "defaultJudgment": "Default judgment can mean the court decides against you because you did not answer."
+  },
+  "dates": [
+    {
+      "name": "dob two digit",
+      "text": "DOB: 03/14/52",
+      "help": []
+    },
+    {
+      "name": "section dots",
+      "text": "Section 3.2.10",
+      "markDate": false,
+      "help": []
+    },
+    {
+      "name": "old date",
+      "text": "July 4, 1776",
+      "help": []
+    },
+    {
+      "name": "us date form",
+      "text": "Pay by January 5, 2027.",
+      "help": [
+        "January 5, 2027 is a Tuesday, in 10 days."
+      ]
+    },
+    {
+      "name": "day first form",
+      "text": "Pay by 5 January 2027.",
+      "help": [
+        "January 5, 2027 is a Tuesday, in 10 days."
+      ]
+    },
+    {
+      "name": "slash form",
+      "text": "Pay by 1/5/2027.",
+      "help": [
+        "January 5, 2027 is a Tuesday, in 10 days."
+      ]
+    },
+    {
+      "name": "iso form",
+      "text": "Pay by 2027-01-05.",
+      "help": [
+        "January 5, 2027 is a Tuesday, in 10 days."
+      ]
+    },
+    {
+      "name": "impossible slash",
+      "text": "Pay by 02/30/2027.",
+      "help": [
+        "This date does not exist. Call to check."
+      ]
+    },
+    {
+      "name": "impossible word",
+      "text": "Pay by February 30, 2027.",
+      "help": [
+        "This date does not exist. Call to check."
+      ]
+    },
+    {
+      "name": "missing year",
+      "text": "Pay by January 5.",
+      "help": []
+    },
+    {
+      "name": "missing year two digit",
+      "text": "Pay by 1/5/27.",
+      "help": []
+    },
+    {
+      "name": "dotted date",
+      "text": "Pay by 01.05.2027.",
+      "help": []
+    },
+    {
+      "name": "date range",
+      "text": "Pay by January 5-9, 2027.",
+      "help": []
+    },
+    {
+      "name": "year 2099",
+      "text": "Pay by January 5, 2099.",
+      "help": [
+        "January 5, 2099 is a Monday, in 26308 days."
+      ]
+    },
+    {
+      "name": "year 2100 no help",
+      "text": "Pay by January 5, 2100.",
+      "help": []
+    },
+    {
+      "name": "year 1999 no help",
+      "text": "Pay by January 5, 1999.",
+      "help": []
+    },
+    {
+      "name": "section no mark",
+      "text": "Section 3.2.10 applies.",
+      "markDate": false,
+      "help": []
+    },
+    {
+      "name": "within stays mark",
+      "text": "Reply within 30 days.",
+      "markDate": true,
+      "help": []
+    }
+  ],
+  "pdf": {
+    "message": "I can only open plain text files. Copy the words and use Paste a letter."
+  },
+  "careful": {
+    "removed": true,
+    "intro": "Some letters are tricks. Before you pay, or share a password or code, ask someone you trust."
+  },
+  "screens": {
+    "onePart": "This letter has 1 part.",
+    "helpReadId": "help-read-button",
+    "helpStopId": "help-stop-button",
+    "backLabel": "Back to the letter",
+    "startOverClears": "help-screen-list"
+  }
+}

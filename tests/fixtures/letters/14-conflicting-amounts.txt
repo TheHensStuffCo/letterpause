@@ -1,0 +1,14 @@
+Pinecrest Community Health
+Billing Department
+1000 Larkspur Lane
+Fairview, WA 55012
+
+BILLING STATEMENT
+Date: December 16, 2026
+Patient: Rosa Valle
+
+Amount due: $40.00
+Previous balance: $90.00
+Payments received: $90.00
+Insurance paid: $110.00
+Please pay $55.00 by January 8, 2027.

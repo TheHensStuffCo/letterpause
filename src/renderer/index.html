@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="icon-mail" viewBox="0 0 48 48">
+      <rect x="6" y="10" width="36" height="28" rx="4"></rect>
+      <path d="M8 14l16 12 16-12"></path>
+    </symbol>
+    <symbol id="icon-list" viewBox="0 0 48 48">
+      <rect x="10" y="8" width="28" height="34" rx="4"></rect>
+      <path d="M17 16h14M17 24h14M17 32h9"></path>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 48 48">
+      <rect x="7" y="11" width="34" height="30" rx="4"></rect>
+      <path d="M7 20h34M16 7v8M32 7v8"></path>
+      <path d="M15 27h5v5h-5zM24 27h5v5h-5zM33 27h2"></path>
+    </symbol>
+    <symbol id="icon-coin" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="17"></circle>
+      <circle cx="24" cy="24" r="12"></circle>
+      <path d="M24 15v18M28 18.5c-1.2-1.4-3-2-5-2-3 0-5 1.6-5 4 0 5 10 2.5 10 7.5 0 2.4-2 4-5 4-2 0-3.8-.6-5-2"></path>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 48 48">
+      <path d="M15 8l5 8-5 4c2 5 6 9 11 11l4-5 8 5c-1 5-5 8-10 7C17 35 9 27 7 16c-1-5 2-8 8-8z"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="18"></circle>
+      <path d="M14 25l7 7 14-15"></path>
+    </symbol>
+    <symbol id="icon-warning" viewBox="0 0 48 48">
+      <path d="M24 5l20 36H4z"></path>
+      <path d="M24 18v11M24 34v2"></path>
+    </symbol>
+  </svg>
+
+  <div id="app" class="app text-size-36">
+    <main id="home-screen" class="screen home-screen">
+      <header class="home-header">
+        <div class="brand-badge" aria-hidden="true">
+          <svg class="icon icon-brand"><use href="#icon-mail"></use></svg>
+        </div>
+        <h1 id="app-title" class="app-title"></h1>
+        <p class="home-lead">Read a letter one part at a time, with reminders about common tricks.</p>
+      </header>
+
+      <section class="home-actions" aria-label="Get a letter">
+        <button id="paste-button" class="big-action" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg>
+          <span>Paste a letter</span>
+        </button>
+        <button id="open-button" class="big-action" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+          <span>Open a file</span>
+        </button>
+        <button id="example-button" class="big-action" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+          <span>Try an example</span>
+        </button>
+      </section>
+
+      <div id="home-message" class="message" role="status" aria-live="polite"></div>
+
+      <footer class="home-footer">
+        <button id="home-settings-button" class="small-button" type="button">Settings</button>
+        <p class="privacy-note">Nothing leaves this PC. The letter is never saved.</p>
+      </footer>
+    </main>
+
+    <main id="intro-screen" class="screen intro-screen" hidden>
+      <h2 id="intro-title" class="screen-title">Your letter</h2>
+      <p id="intro-text" class="intro-text sentence"></p>
+      <p id="intro-marks-notice" class="intro-notice sentence">I may miss some marks. Read every part.</p>
+      <p id="intro-trick-warning" class="intro-notice sentence">Some letters are tricks. Before you pay, or share a password or code, ask someone you trust.</p>
+      <p id="intro-pdf-notice" class="pdf-notice sentence" hidden>Check this against your paper letter.</p>
+      <div id="intro-warning" class="warning-banner" role="alert" hidden>
+        <svg class="icon icon-warning" aria-hidden="true"><use href="#icon-warning"></use></svg>
+        <p id="intro-warning-text" class="sentence"></p>
+      </div>
+      <div class="screen-actions">
+        <button id="intro-read-button" class="control-button" type="button">Read it to me</button>
+        <button id="intro-stop-button" class="control-button" type="button">Stop</button>
+        <button id="intro-next-button" class="control-button primary" type="button">Next</button>
+      </div>
+    </main>
+
+    <main id="reader-screen" class="screen reader-screen" hidden>
+      <header class="reader-top">
+        <div class="reader-meta-row">
+          <span id="kept-heading" class="kept-heading" hidden>Parts you kept</span>
+          <h2 id="part-count" class="part-count sentence" tabindex="-1"></h2>
+          <button id="reader-settings-button" class="small-button" type="button">Settings</button>
+        </div>
+        <div id="warning-banner" class="warning-banner" role="alert" hidden>
+          <svg class="icon icon-warning" aria-hidden="true"><use href="#icon-warning"></use></svg>
+          <p id="warning-text" class="sentence"></p>
+        </div>
+      </header>
+
+      <section class="part-stage" aria-label="Letter part">
+        <div id="part-marks" class="part-marks" aria-label="Marks"></div>
+        <div class="part-scroll-wrap">
+          <div id="part-scroll" class="part-scroll" tabindex="0">
+            <div id="part-text" class="part-text sentence"></div>
+          </div>
+        </div>
+        <p id="part-fraud" class="part-fraud sentence" hidden></p>
+        <section id="part-help" class="part-help" aria-label="Help" hidden>
+          <h2 class="help-title">Help</h2>
+          <div id="part-help-list" class="part-help-list"></div>
+          <button id="more-help-button" class="small-button more-help-button" type="button">More help</button>
+        </section>
+      </section>
+
+      <div class="scroll-controls" aria-label="Scroll the letter text">
+        <button id="part-up-button" class="scroll-button" type="button">Up</button>
+        <button id="part-more-button" class="scroll-button" type="button">More</button>
+      </div>
+
+      <nav class="card-controls" aria-label="Letter controls">
+        <button id="back-button" class="control-button" type="button">Back</button>
+        <button id="read-button" class="control-button primary" type="button">Read it to me</button>
+        <button id="stop-button" class="control-button" type="button">Stop</button>
+        <button id="keep-button" class="control-button" type="button" aria-pressed="false">Keep this part</button>
+        <button id="whole-button" class="control-button" type="button">Whole letter</button>
+        <button id="next-button" class="control-button primary" type="button">Next</button>
+      </nav>
+
+      <div class="reader-bottom">
+        <button id="start-over-button" class="small-button" type="button">Start over</button>
+        <span id="speech-status" class="speech-status" role="status" aria-live="polite"></span>
+      </div>
+    </main>
+
+    <main id="help-screen" class="screen help-screen" hidden>
+      <h2 class="screen-title">Help</h2>
+      <div id="help-screen-list" class="help-screen-list"></div>
+      <div class="screen-actions">
+        <button id="help-read-button" class="control-button" type="button">Read it to me</button>
+        <button id="help-stop-button" class="control-button" type="button">Stop</button>
+        <button id="back-to-letter-button" class="control-button primary" type="button">Back to the letter</button>
+      </div>
+    </main>
+
+    <main id="ai-fraud-screen" class="screen fraud-screen" hidden>
+      <h2 id="fraud-title" class="screen-title">AI fraud check (beta)</h2>
+      <div id="fraud-warning" class="fraud-warning" hidden>
+        <svg class="icon icon-warning fraud-warning-icon" aria-hidden="true"><use href="#icon-warning"></use></svg>
+      </div>
+      <p id="fraud-text" class="fraud-text sentence" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="screen-actions">
+        <button id="fraud-read-button" class="control-button" type="button">Read it to me</button>
+        <button id="fraud-stop-button" class="control-button" type="button">Stop</button>
+        <button id="fraud-back-button" class="control-button" type="button">Back</button>
+        <button id="fraud-next-button" class="control-button primary" type="button">Next</button>
+      </div>
+    </main>
+
+    <main id="trick-screen" class="screen trick-screen" hidden>
+      <h2 class="screen-title">Could this be a trick?</h2>
+      <p id="trick-question" class="trick-question sentence"></p>
+      <div class="screen-actions trick-answers">
+        <button id="trick-yes-button" class="control-button trick-answer-button" type="button">Yes</button>
+        <button id="trick-no-button" class="control-button trick-answer-button" type="button">No</button>
+        <button id="trick-unsure-button" class="control-button trick-answer-button" type="button">I'm not sure</button>
+      </div>
+      <div class="screen-actions">
+        <button id="trick-read-button" class="control-button" type="button">Read it to me</button>
+        <button id="trick-stop-button" class="control-button" type="button">Stop</button>
+        <button id="trick-back-button" class="control-button" type="button">Back</button>
+        <button id="trick-skip-button" class="control-button" type="button">Skip</button>
+      </div>
+    </main>
+
+    <main id="trick-result-screen" class="screen trick-screen" hidden>
+      <h2 class="screen-title">Could this be a trick?</h2>
+      <p id="trick-result-text" class="trick-result-text sentence"></p>
+      <div class="screen-actions">
+        <button id="trick-result-read-button" class="control-button" type="button">Read it to me</button>
+        <button id="trick-result-stop-button" class="control-button" type="button">Stop</button>
+        <button id="trick-result-back-button" class="control-button" type="button">Back</button>
+        <button id="trick-result-done-button" class="control-button primary" type="button">All done</button>
+      </div>
+    </main>
+
+    <main id="done-screen" class="screen done-screen" hidden>
+      <h2 class="screen-title">All done</h2>
+      <p class="done-text sentence">Check this with someone you trust before you pay, sign or send anything.</p>
+      <p class="done-text sentence">I can't tell if a letter is real.</p>
+      <p class="done-text sentence">Some letters are tricks. Before you pay, or share a password or code, ask someone you trust.</p>
+      <div class="screen-actions">
+        <button id="done-read-button" class="control-button" type="button">Read it to me</button>
+        <button id="done-stop-button" class="control-button" type="button">Stop</button>
+        <button id="done-start-over-button" class="control-button primary" type="button">Start over</button>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="whole-dialog" class="dialog whole-dialog" aria-labelledby="whole-title">
+    <div class="dialog-inner whole-inner">
+      <h2 id="whole-title" class="dialog-title">The whole letter</h2>
+      <div id="whole-text" class="whole-text sentence"></div>
+      <div class="dialog-actions">
+        <button id="whole-read-button" class="control-button" type="button">Read it to me</button>
+        <button id="whole-stop-button" class="control-button" type="button">Stop</button>
+        <button id="close-whole-button" class="control-button primary" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="settings-dialog" class="dialog settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-inner">
+      <h2 id="settings-title" class="dialog-title">Settings</h2>
+
+      <div class="setting-row">
+        <label for="voice-select" class="setting-label">Voice</label>
+        <select id="voice-select" class="setting-select"></select>
+        <p id="voice-help" class="setting-help"></p>
+      </div>
+
+      <div class="setting-row">
+        <span id="speed-label" class="setting-label">Reading speed</span>
+        <div class="stepper" role="group" aria-labelledby="speed-label">
+          <button id="speed-slower" class="step-button" type="button">Slower</button>
+          <output id="speed-output" class="setting-output" for="speed-slower speed-faster">0.85</output>
+          <button id="speed-faster" class="step-button" type="button">Faster</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span id="volume-label" class="setting-label">Volume</span>
+        <div class="stepper" role="group" aria-labelledby="volume-label">
+          <button id="volume-quieter" class="step-button" type="button">Quieter</button>
+          <output id="volume-output" class="setting-output">100%</output>
+          <button id="volume-louder" class="step-button" type="button">Louder</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <span id="size-label" class="setting-label">Text size</span>
+        <div class="stepper" role="group" aria-labelledby="size-label">
+          <button id="size-smaller" class="step-button" type="button">Smaller</button>
+          <output id="size-output" class="setting-output">36 px</output>
+          <button id="size-larger" class="step-button" type="button">Larger</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label class="check-row" for="high-contrast">
+          <input id="high-contrast" type="checkbox">
+          <span>High contrast</span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <span id="repeat-label" class="setting-label">Ignore a repeated press for</span>
+        <div class="stepper" role="group" aria-labelledby="repeat-label">
+          <button id="repeat-shorter" class="step-button" type="button">Shorter</button>
+          <output id="repeat-output" class="setting-output">0.5 seconds</output>
+          <button id="repeat-longer" class="step-button" type="button">Longer</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <label class="check-row" for="fraud-check-enabled">
+          <input id="fraud-check-enabled" type="checkbox">
+          <span>AI fraud check (beta)</span>
+        </label>
+        <p id="fraud-check-save-error" class="setting-help fraud-check-save-error" role="alert" hidden>This setting could not be saved. It will be lost when you close the app.</p>
+        <p id="fraud-check-description" class="setting-help">A small AI model on this computer looks for signs of fraud. It can be wrong. Your letter is not sent over the internet.</p>
+        <div id="ai-question" class="ai-panel" role="group" aria-labelledby="ai-question-text" hidden>
+          <p id="ai-question-text" class="ai-status"></p>
+          <div class="stepper">
+            <button id="ai-yes-button" class="step-button" type="button"></button>
+            <button id="ai-no-button" class="step-button" type="button"></button>
+          </div>
+        </div>
+        <div id="ai-panel" class="ai-panel" hidden>
+          <p id="ai-status" class="ai-status" role="status"></p>
+          <div id="ai-progress-row" class="stepper" hidden>
+            <progress id="ai-progress" max="100" value="0" aria-label="Download"></progress>
+            <span id="ai-percent" class="setting-output"></span>
+          </div>
+          <div class="stepper">
+            <button id="ai-download-button" class="step-button" type="button"></button>
+            <button id="ai-pause-button" class="step-button" type="button">Pause</button>
+            <button id="ai-cancel-button" class="step-button" type="button">Cancel the download</button>
+            <button id="ai-remove-button" class="step-button" type="button">Remove the AI model</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="close-settings-button" class="control-button primary" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>This app needs JavaScript to show a letter.</noscript>
+  <script src="text.js"></script>
+  <script src="speech.js"></script>
+  <script src="reader.js"></script>
+  <script src="press-guard.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

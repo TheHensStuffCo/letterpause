@@ -1,0 +1,25 @@
+AI engine files used by Letterpause
+
+llama-server.exe, llama*.dll, ggml*.dll, mtmd.dll
+  From llama.cpp, build b13874, https://github.com/ggml-org/llama.cpp
+  MIT License, see LICENSE-llama.cpp.txt. Parts of it are under the
+  licenses in LICENSE-cpp-httplib.txt, LICENSE-jsonhpp.txt and
+  LICENSE-shaderc.txt.
+
+libomp.dll
+  LLVM OpenMP runtime, see LICENSE-LLVM-OpenMP.txt.
+
+msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll
+  Microsoft Visual C++ Runtime, version 14.51.36231, unchanged and signed
+  by Microsoft. Distributed under the Microsoft Visual Studio license terms
+  for redistributable files.
+
+AI model (downloaded by the person, not included)
+  Qwen3-4B-Thinking-2507-Q4_K_M.gguf by Qwen,
+  https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507, converted by Unsloth,
+  https://huggingface.co/unsloth/Qwen3-4B-Thinking-2507-GGUF
+  Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
+
+Electron 45.8.2 and Chromium
+  Used by the app itself. Their licenses are beside Letterpause.exe in
+  LICENSE.electron.txt and LICENSES.chromium.html.
