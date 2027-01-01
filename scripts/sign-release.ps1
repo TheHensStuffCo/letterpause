@@ -101,6 +101,10 @@ if (Test-Path -LiteralPath $signedOutput) {
 if ($LASTEXITCODE -ne 0) {
     Stop-WithMessage 'The AI engine could not be prepared.'
 }
+& node.exe (Join-Path $RepoRoot 'scripts\get-reader.js')
+if ($LASTEXITCODE -ne 0) {
+    Stop-WithMessage 'The page reader could not be prepared.'
+}
 
 $env:SIGNTOOL_PATH = $signtool.FullName
 $electronBuilder = Join-Path $RepoRoot 'node_modules\.bin\electron-builder.cmd'
@@ -149,6 +153,17 @@ foreach ($sourceFile in Get-ChildItem -LiteralPath $engineSource -File) {
     } elseif ($sourceFile.Extension -in '.exe', '.dll') {
         Assert-SignedFile -FilePath $enginePath -Label "The engine file $($sourceFile.Name)"
     } elseif (-not (Test-Path -LiteralPath $enginePath -PathType Leaf)) {
+        Stop-WithMessage "$($sourceFile.Name) is missing from the build."
+    }
+}
+
+$readerSource = Join-Path $RepoRoot 'vendor\reader'
+$readerOutput = Join-Path $signedOutput 'win-unpacked\resources\reader'
+foreach ($sourceFile in Get-ChildItem -LiteralPath $readerSource -File) {
+    $readerPath = Join-Path $readerOutput $sourceFile.Name
+    if ($sourceFile.Extension -eq '.exe') {
+        Assert-SignedFile -FilePath $readerPath -Label "The reader file $($sourceFile.Name)"
+    } elseif (-not (Test-Path -LiteralPath $readerPath -PathType Leaf)) {
         Stop-WithMessage "$($sourceFile.Name) is missing from the build."
     }
 }

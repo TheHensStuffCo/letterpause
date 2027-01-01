@@ -22,9 +22,9 @@
     download: { text: 'This downloads an AI model once (2.5 GB). Your letters are never sent.', yes: 'Download', no: 'Not now' },
     remove: { text: 'Remove the AI model from this computer? To use it again, you must download 2.5 GB again.', yes: 'Remove', no: 'Keep it' }
   };
-  const SCREEN_IDS = ['home-screen', 'intro-screen', 'reader-screen', 'help-screen', 'ai-fraud-screen', 'trick-screen', 'trick-result-screen', 'done-screen'];
+  const SCREEN_IDS = ['home-screen', 'paper-screen', 'intro-screen', 'reader-screen', 'help-screen', 'ai-fraud-screen', 'trick-screen', 'trick-result-screen', 'done-screen'];
   const $ = (id) => document.getElementById(id);
-  const state = { info: null, settings: Object.assign({}, DEFAULT_SETTINGS), guide: null, kept: new Set(), partIndex: 0, review: false, reviewIndex: 0, busy: false, screen: 'home', settingsReturnFocus: null, showAllHelp: false, trickAnswers: [], trickIndex: 0, trickStarted: false, fraudState: null, ai: null, aiQuestion: null, settingsSaveFailed: false };
+  const state = { info: null, settings: Object.assign({}, DEFAULT_SETTINGS), guide: null, kept: new Set(), partIndex: 0, review: false, reviewIndex: 0, busy: false, screen: 'home', settingsReturnFocus: null, showAllHelp: false, trickAnswers: [], trickIndex: 0, trickStarted: false, fraudState: null, ai: null, aiQuestion: null, settingsSaveFailed: false, paperSource: null, paperAdd: false, scannerId: null, paperJob: 0 };
   const els = {};
   let speech = null;
   let reader = null;
@@ -35,7 +35,7 @@
 
   function cacheElements() {
     [
-      'app', 'home-screen', 'intro-screen', 'reader-screen', 'help-screen', 'ai-fraud-screen', 'trick-screen', 'trick-result-screen', 'done-screen',
+      'app', 'home-screen', 'paper-screen', 'paper-title', 'paper-text', 'paper-scanners', 'paper-again-button', 'paper-cancel-button', 'scan-button', 'picture-button', 'add-page-button', 'part-paper', 'part-pictures', 'part-check', 'intro-screen', 'reader-screen', 'help-screen', 'ai-fraud-screen', 'trick-screen', 'trick-result-screen', 'done-screen',
       'app-title', 'paste-button', 'open-button', 'example-button', 'home-message',
       'intro-text', 'intro-marks-notice', 'intro-pdf-notice', 'intro-warning', 'intro-warning-text', 'intro-read-button', 'intro-stop-button', 'intro-next-button',
       'kept-heading', 'part-count', 'warning-banner', 'warning-text', 'part-marks', 'part-scroll',
@@ -57,7 +57,7 @@
 
   function setBusy(busy) {
     state.busy = busy;
-    ['paste-button', 'open-button', 'example-button'].forEach(function (id) { els[id].disabled = busy; });
+    ['paste-button', 'scan-button', 'picture-button', 'open-button', 'example-button'].forEach(function (id) { els[id].disabled = busy; });
   }
 
   function setSpeechStatus(text) { els['speech-status'].textContent = typeof text === 'string' ? text : ''; }
@@ -306,7 +306,7 @@
     banner.hidden = warnings.length === 0;
     textEl.textContent = warnings.join(' ');
   }
-  function appendWords(container, text, offset) {
+  function appendWords(container, text, offset, checks) {
     const source = typeof text === 'string' ? text : '';
     const pattern = /\S+/g;
     let match;
@@ -318,6 +318,9 @@
       wordEl.dataset.start = String(offset + match.index);
       wordEl.dataset.end = String(offset + match.index + match[0].length);
       wordEl.textContent = match[0];
+      const start = offset + match.index;
+      const end = start + match[0].length;
+      if ((checks || []).some(function (check) { return check.start < end && check.end > start; })) wordEl.classList.add('word-check');
       container.appendChild(wordEl);
       cursor = match.index + match[0].length;
     }
@@ -345,13 +348,37 @@
     const spans = boldSpans(part);
     let cursor = 0;
     spans.forEach(function (span) {
-      if (span.start > cursor) appendWords(container, part.text.slice(cursor, span.start), cursor);
+      if (span.start > cursor) appendWords(container, part.text.slice(cursor, span.start), cursor, part.checks);
       const strong = document.createElement('strong');
-      appendWords(strong, part.text.slice(span.start, span.end), span.start);
+      appendWords(strong, part.text.slice(span.start, span.end), span.start, part.checks);
       container.appendChild(strong);
       cursor = span.end;
     });
-    if (cursor < part.text.length) appendWords(container, part.text.slice(cursor), cursor);
+    if (cursor < part.text.length) appendWords(container, part.text.slice(cursor), cursor, part.checks);
+  }
+
+  // Shows the piece of the paper that holds this part, and names the words to check on it.
+  function renderPaper(part) {
+    const words = Array.from(new Set((part.checks || []).map(function (check) { return check.text; })));
+    els['part-check'].hidden = words.length === 0;
+    els['part-check'].textContent = words.length ? 'Look at the paper. I may have read this wrong: ' + words.slice(0, 4).join('  ') + (words.length > 4 ? '  and more' : '') : '';
+    els['part-paper'].hidden = true;
+    els['part-pictures'].textContent = '';
+    if (!part.hasPicture) return;
+    const guide = state.guide;
+    window.wita.getPartPictures(part.number).then(function (pictures) {
+      if (state.guide !== guide || currentPart() !== part || !pictures.length) return;
+      els['part-pictures'].textContent = '';
+      pictures.forEach(function (source) {
+        const picture = document.createElement('img');
+        picture.alt = 'This part of your letter on the paper';
+        picture.addEventListener('load', updateScrollButtons);
+        picture.src = source;
+        els['part-pictures'].appendChild(picture);
+      });
+      els['part-paper'].hidden = false;
+      updateScrollButtons();
+    }).catch(function () {});
   }
 
   function renderMarks(part) {
@@ -481,6 +508,8 @@
     if (els['settings-dialog'].open) els['settings-dialog'].close();
     els['part-marks'].textContent = '';
     els['part-text'].textContent = '';
+    els['part-pictures'].textContent = '';
+    els['part-check'].textContent = '';
     els['part-help-list'].textContent = '';
     els['part-help'].hidden = true;
     els['part-fraud'].textContent = '';
@@ -512,6 +541,7 @@
     els['intro-pdf-notice'].hidden = !state.guide.pdfNotice;
     els['intro-pdf-notice'].textContent = state.guide.pdfNotice || '';
     setWarning(state.guide, els['intro-warning'], els['intro-warning-text']);
+    els['add-page-button'].hidden = !(state.guide.paper && state.guide.paper.canAdd);
     setSpeechStatus('');
     els['intro-next-button'].focus({ preventScroll: true });
   }
@@ -648,6 +678,7 @@
     setWarning(state.guide, els['warning-banner'], els['warning-text']);
     renderMarks(part);
     renderPartText(els['part-text'], part);
+    renderPaper(part);
     renderHelp(part);
     const fraudSign = part.fraudSign || '';
     els['part-fraud'].textContent = fraudSign;
@@ -769,7 +800,11 @@
       setHomeMessage(response.error && response.error.message ? response.error.message : 'I could not read this letter.');
       return;
     }
-    state.guide = response.result;
+    return openGuide(response.result);
+  }
+
+  async function openGuide(guide) {
+    state.guide = guide;
     state.kept = new Set();
     state.partIndex = 0;
     state.review = false;
@@ -780,6 +815,80 @@
     state.fraudState = state.settings.fraudCheckEnabled ? 'running' : null;
     if (state.settings.fraudCheckEnabled) await syncFraudState();
     showIntro();
+  }
+
+  function showPaperText(text, failed) {
+    if (els['paper-text'].textContent !== text) els['paper-text'].textContent = text;
+    els['paper-again-button'].hidden = !failed;
+    els['paper-cancel-button'].textContent = failed ? 'Go back' : 'Cancel';
+    els['paper-scanners'].hidden = true;
+  }
+
+  function showScanners(scanners) {
+    const box = els['paper-scanners'];
+    showPaperText('Which scanner has your letter?', false);
+    box.textContent = '';
+    scanners.forEach(function (scanner) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'big-action';
+      button.textContent = scanner.name;
+      button.addEventListener('click', function () {
+        if (!guardPress('choose-scanner')) return;
+        state.scannerId = scanner.id;
+        runPaper('scan', state.paperAdd);
+      });
+      box.appendChild(button);
+    });
+    box.hidden = false;
+    box.firstChild.focus({ preventScroll: true });
+  }
+
+  // Scans, or opens pictures. With add, the new pages go behind the pages that are already open.
+  async function runPaper(source, add) {
+    if (reader) reader.stop();
+    const job = ++state.paperJob;
+    state.paperSource = source;
+    state.paperAdd = add;
+    state.screen = 'paper';
+    showOnly('paper-screen');
+    showPaperText(source === 'scan' ? 'Looking for your scanner.' : 'Choose a picture of your letter.', false);
+    els['paper-title'].focus({ preventScroll: true });
+    let response = null;
+    try { response = await (source === 'scan' ? window.wita.scanLetter(add, state.scannerId, state.askScanner) : window.wita.openPictures(add)); }
+    catch (_error) { response = { ok: false, error: { message: 'I could not read this letter.' } }; }
+    if (job !== state.paperJob) return;
+    if (response.ok) {
+      state.askScanner = false;
+      return openGuide(response.result);
+    }
+    if (response.scanners) return showScanners(response.scanners);
+    if (response.canceled) return leavePaper();
+    // The person may want the other scanner next time.
+    state.scannerId = null;
+    state.askScanner = source === 'scan';
+    showPaperText(response.error.message, true);
+    els['paper-again-button'].focus({ preventScroll: true });
+  }
+
+  function leavePaper() {
+    state.paperJob += 1;
+    if (state.paperAdd && state.guide) return showIntro();
+    const button = els[state.paperSource === 'scan' ? 'scan-button' : 'picture-button'];
+    showHome();
+    button.focus({ preventScroll: true });
+  }
+
+  function cancelPaper() {
+    window.wita.cancelPaper().catch(function () {});
+    leavePaper();
+  }
+
+  function showPaperProgress(progress) {
+    if (state.screen !== 'paper' || !progress) return;
+    showPaperText(progress.step === 'scan'
+      ? 'Scanning page ' + progress.page + '. Please do not move the paper.'
+      : 'Reading page ' + progress.page + '. This can take a few seconds.', false);
   }
 
   async function startOver() {
@@ -823,6 +932,11 @@
 
   function bindEvents() {
     guardedClick('paste-button', 'paste', function () { runInputRequest(function () { return window.wita.readClipboard(); }); });
+    guardedClick('scan-button', 'scan', function () { if (!state.busy) runPaper('scan', false); });
+    guardedClick('picture-button', 'picture', function () { if (!state.busy) runPaper('picture', false); });
+    guardedClick('add-page-button', 'add-page', function () { runPaper(state.paperSource, true); });
+    guardedClick('paper-again-button', 'paper-again', function () { runPaper(state.paperSource, state.paperAdd); });
+    guardedClick('paper-cancel-button', 'paper-cancel', cancelPaper, true);
     guardedClick('open-button', 'open', function () { runInputRequest(function () { return window.wita.openFile(); }); });
     guardedClick('example-button', 'example', function () { runInputRequest(function () { return window.wita.runExample(); }); });
     guardedClick('intro-next-button', 'intro-next', showPartScreen);
@@ -869,7 +983,7 @@
     guardedClick('next-button', 'next', handleNext);
     guardedClick('read-button', 'read', function () {
       if (!reader) return setSpeechStatus('This PC has no speech service.');
-      const pieces = [els['part-count'], els['part-marks'], els['part-text'], els['part-fraud'], els['part-help']];
+      const pieces = [els['part-count'], els['part-marks'], els['part-text'], els['part-check'], els['part-fraud'], els['part-help']];
       if (!reader.read(pieces)) setSpeechStatus('There is nothing to read on this part.');
     });
     guardedClick('stop-button', 'stop', function () { if (reader) reader.stop(); }, true);
@@ -942,6 +1056,7 @@
         updateAiPanel();
       });
     }
+    if (typeof window.wita.onPaperProgress === 'function') window.wita.onPaperProgress(showPaperProgress);
     if (typeof window.wita.onFraudState === 'function') {
       window.wita.onFraudState(function (word) {
         if (!state.settings.fraudCheckEnabled) return;

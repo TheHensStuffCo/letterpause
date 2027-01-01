@@ -73,6 +73,8 @@ test('sign-release.ps1 contains every required stop check and signing step', () 
     'get-engine.js',
     "O=Microsoft Corporation",
     'win-unpacked\\resources\\engine',
+    'get-reader.js',
+    'win-unpacked\\resources\\reader',
     "if ($answer -cne 'SIGN')",
     'dist-signed',
     'Remove-Item -LiteralPath $signedOutput -Recurse -Force',

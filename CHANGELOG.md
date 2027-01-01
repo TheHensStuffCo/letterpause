@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-beta.2
+
+- Reads a paper letter. Press **Import from scanner** with the letter in the scanner, or **Select an image** for a JPG or PNG picture of it.
+- Shows the piece of the paper beside each part, and marks words and numbers it may have read wrong.
+- A scan is a temporary file on your computer. It is deleted as soon as it is read.
+- Letters still never leave your computer and are not saved.
+- Cannot read PDFs or handwriting. Scanning works with scanners that Windows can use (WIA).
+
 ## 0.1.0-beta.1
 
 The first beta of Letterpause, for Windows 11.

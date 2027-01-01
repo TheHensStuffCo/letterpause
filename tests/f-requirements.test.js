@@ -38,7 +38,7 @@ test('part text never shrinks and can scroll with More and Up buttons', function
   const app = read('src/renderer/app.js');
   assert.match(app, /reader\.read\(pieces\)/);
   assert.match(app, /This letter has ' \+ state\.guide\.totalParts \+ \(state\.guide\.totalParts === 1 \? ' part\.' : ' parts\.'\) \+ ' I will show you one part at a time\./);
-  assert.match(app, /const pieces = \[els\['part-count'\], els\['part-marks'\], els\['part-text'\], els\['part-fraud'\], els\['part-help'\]\];/);
+  assert.match(app, /const pieces = \[els\['part-count'\], els\['part-marks'\], els\['part-text'\], els\['part-check'\], els\['part-fraud'\], els\['part-help'\]\];/);
   assert.match(app, /kept-heading/);
 });
 

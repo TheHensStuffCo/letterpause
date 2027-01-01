@@ -15,10 +15,10 @@ const pkg = JSON.parse(read('package.json'));
 const build = pkg.build;
 
 test('the default build is an unsigned per-user x64 installer with a pinned builder and no publishing', function () {
-  assert.equal(pkg.version, '0.1.0-beta.1');
+  assert.equal(pkg.version, '0.1.0-beta.2');
   assert.equal(pkg.devDependencies['electron-builder'], '26.18.0');
   assert.equal(pkg.scripts.test, 'node --test');
-  assert.equal(pkg.scripts['dist:win'], 'node scripts/get-engine.js && electron-builder --win --publish never');
+  assert.equal(pkg.scripts['dist:win'], 'node scripts/get-engine.js && node scripts/get-reader.js && electron-builder --win --publish never');
   assert.equal(build.appId, brand.appId);
   assert.equal(build.productName, brand.appName);
   assert.equal(build.artifactName, 'Letterpause-Setup-${version}.${ext}');
@@ -34,11 +34,11 @@ test('the default build is an unsigned per-user x64 installer with a pinned buil
   assert.doesNotMatch(read('package.json'), /electron-updater|sentry|telemetry/i);
 });
 
-test('only the app, its license and the AI engine are packaged', function () {
+test('only the app, its license, the AI engine and the page reader are packaged', function () {
   // The PDF package is left out while PDF reading is off. Turning it on needs the package again.
   assert.equal(PDF_READING_ENABLED, false);
   assert.deepEqual(build.files, ['src/**/*', 'package.json', 'LICENSE', '!node_modules/**/*']);
-  assert.deepEqual(build.extraResources, [{ from: 'vendor/engine', to: 'engine' }]);
+  assert.deepEqual(build.extraResources, [{ from: 'vendor/engine', to: 'engine' }, { from: 'vendor/reader', to: 'reader' }]);
   for (const line of ['dist/', 'dist-signed/', 'vendor/', 'node_modules/']) {
     assert.ok(read('.gitignore').split(/\r?\n/).includes(line), line);
   }

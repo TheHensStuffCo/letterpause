@@ -52,7 +52,7 @@ test('only the settings store and the AI model download write to disk; no render
   for (const file of files) {
     if (writePattern.test(fs.readFileSync(file, 'utf8'))) writers.push(path.relative(SRC, file).replace(/\\/g, '/'));
   }
-  assert.deepEqual(writers.sort(), ['main/ai-model-file.js', 'main/settings-store.js']);
+  assert.deepEqual(writers.sort(), ['main/ai-model-file.js', 'main/page-reader-worker.js', 'main/settings-store.js']);
   const modelFile = read('src/main/ai-model-file.js');
   assert.doesNotMatch(modelFile, /letter(?!pause)/i, 'the download code knows nothing about letters');
   const rendererFiles = files.filter((file) => file.includes(path.sep + 'renderer' + path.sep));

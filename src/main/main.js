@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { app, BrowserWindow, ipcMain, screen, session, clipboard, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, session, clipboard, dialog, nativeImage } = require('electron');
 const brand = require('../brand');
 const packageInfo = require('../../package.json');
 const { readLetterFile, readTextString, paragraphStarts, decodeTextBuffer } = require('./letter-input');
@@ -16,6 +16,9 @@ const { createFraudClient, createFraudService } = require('./fraud-check');
 const { createEngine } = require('./ai-engine');
 const { createModelFile } = require('./ai-model-file');
 const { createAiSetup } = require('./ai-setup');
+const { createPictureHelper } = require('./picture-helper');
+const { readPicture } = require('./page-reader');
+const { createPaperLetter, failure: paperFailure, PICTURE_TYPES } = require('./paper-letter');
 
 const INDEX_PATH = path.join(__dirname, '..', 'renderer', 'index.html');
 const PRELOAD_PATH = path.join(__dirname, '..', 'preload', 'preload.js');
@@ -24,6 +27,9 @@ const INDEX_URL = pathToFileURL(INDEX_PATH).href;
 const ENGINE_DIR = app.isPackaged
   ? path.join(process.resourcesPath, 'engine')
   : path.join(__dirname, '..', '..', 'vendor', 'engine');
+const READER_DIR = app.isPackaged
+  ? path.join(process.resourcesPath, 'reader')
+  : path.join(__dirname, '..', '..', 'vendor', 'reader');
 const MODEL_DIR = path.join(process.env.LOCALAPPDATA || app.getPath('userData'), brand.appName, 'models');
 const CONTENT_SECURITY_POLICY = [
   "default-src 'none'",
@@ -60,6 +66,8 @@ let clipboardReadInFlight = false;
 let fraudService = null;
 let engine = null;
 let aiSetup = null;
+let pictureHelper = null;
+let paperLetter = null;
 
 function localTodayIso() {
   const now = new Date();
@@ -125,7 +133,25 @@ function applyFraudCheckEnabled(enabled) {
   }
 }
 
+function cropPicture(picture, box, widest) {
+  const image = nativeImage.createFromBuffer(picture);
+  const size = image.getSize();
+  const width = Math.min(box.width, size.width - box.x);
+  const height = Math.min(box.height, size.height - box.y);
+  if (width < 1 || height < 1) return '';
+  const piece = image.crop({ x: box.x, y: box.y, width: width, height: height });
+  return 'data:image/jpeg;base64,' + (width > widest ? piece.resize({ width: widest }) : piece).toJPEG(85).toString('base64');
+}
+
+// Answers for a letter on paper. Pages that were read before are kept when a new page fails.
+function handlePaper(input) {
+  if (!input.ok && input.code === 'cancelled') return { ok: false, canceled: true };
+  if (!input.ok) return { ok: false, error: { code: input.code, message: input.message } };
+  return handleInput(input);
+}
+
 function handleInput(input, sourceText) {
+  if (paperLetter && !(input && input.isPaper)) paperLetter.clear();
   if (!input || !input.ok) {
     if (fraudService) fraudService.clearLetter();
     return {
@@ -138,6 +164,7 @@ function handleInput(input, sourceText) {
   }
   try {
     const guide = buildGuide(input, { today: localTodayIso() });
+    if (input.isPaper) paperLetter.describeGuide(guide);
     if (fraudService) {
       const text = typeof sourceText === 'string' ? sourceText : (typeof guide.wholeText === 'string' ? guide.wholeText : '');
       fraudService.openLetter(text);
@@ -259,9 +286,62 @@ function registerIpc() {
     return handleInput(readTextString(EXAMPLE_LETTER), EXAMPLE_LETTER);
   });
 
+  // The window shows the names of the scanners when it is not clear which one to use, or after a problem.
+  // Some makers' drivers list their scanner even when it is not connected. Windows calls those software devices.
+  ipcMain.handle('paper:scan', async (event, add, choice, ask) => {
+    requireTrustedSender(event);
+    const requestSeq = ++inputRequestSeq;
+    const found = await pictureHelper.list();
+    if (requestSeq !== inputRequestSeq) return { ok: false, canceled: true };
+    if (!found.ok) return handlePaper(paperFailure(found.error === 'helper_missing' ? 'helper_missing' : 'scan_failed'));
+    const scanners = found.scanners;
+    const connected = scanners.filter((item) => !item.software);
+    if (!scanners.length) return handlePaper(paperFailure('no_scanner'));
+    const chosen = scanners.find((item) => item.id === choice) || (scanners.length === 1 ? scanners[0] : !ask && connected.length === 1 ? connected[0] : null);
+    if (!chosen) return { ok: false, scanners: scanners.map((item) => ({ id: item.id, name: item.name })) };
+    const input = await paperLetter.scan(chosen.id, add === true);
+    if (requestSeq !== inputRequestSeq) return { ok: false, canceled: true };
+    return handlePaper(input);
+  });
+
+  ipcMain.handle('paper:open-pictures', async (event, add) => {
+    requireTrustedSender(event);
+    const requestSeq = ++inputRequestSeq;
+    let selection = null;
+    try {
+      selection = await dialog.showOpenDialog(mainWindow, {
+        title: 'Select an image of your letter',
+        properties: ['openFile', 'multiSelections'],
+        dontAddToRecent: true,
+        filters: [{ name: 'Pictures (JPG or PNG)', extensions: PICTURE_TYPES.slice() }]
+      });
+    } catch (_error) {
+      return handlePaper(paperFailure('not_a_picture'));
+    }
+    if (requestSeq !== inputRequestSeq || !selection || selection.canceled || !selection.filePaths.length) return { ok: false, canceled: true };
+    const files = selection.filePaths.slice().sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+    const input = await paperLetter.openPictures(files, add === true);
+    if (requestSeq !== inputRequestSeq) return { ok: false, canceled: true };
+    return handlePaper(input);
+  });
+
+  ipcMain.handle('paper:cancel', (event) => {
+    requireTrustedSender(event);
+    inputRequestSeq += 1;
+    paperLetter.cancel();
+    return null;
+  });
+
+  ipcMain.handle('paper:part-pictures', (event, number) => {
+    requireTrustedSender(event);
+    return Number.isInteger(number) ? paperLetter.partPictures(number) : [];
+  });
+
   ipcMain.handle('letter:clear', async (event) => {
     requireTrustedSender(event);
     inputRequestSeq += 1;
+    paperLetter.cancel();
+    paperLetter.clear();
     if (fraudService) fraudService.clearLetter();
     return { ok: true };
   });
@@ -411,12 +491,21 @@ if (!gotSingleInstanceLock) {
       isEnabled: function () { return Boolean(currentSettings && currentSettings.fraudCheckEnabled); },
       sendState: function (word) { sendToWindow('fraud:state', word); }
     });
+    pictureHelper = createPictureHelper({ readerDir: READER_DIR });
+    paperLetter = createPaperLetter({
+      helper: pictureHelper,
+      readPicture: (picturePath, signal) => readPicture(READER_DIR, picturePath, { signal }),
+      cropPicture,
+      onProgress: (progress) => sendToWindow('paper:progress', progress)
+    });
+    paperLetter.removeLeftovers();
     registerIpc();
     createWindow();
   });
 
   app.on('before-quit', () => {
     if (fraudService) fraudService.close();
+    if (paperLetter) paperLetter.cancel();
     if (aiSetup) aiSetup.pause();
     if (engine) engine.dispose();
     if (gotSingleInstanceLock) app.releaseSingleInstanceLock();

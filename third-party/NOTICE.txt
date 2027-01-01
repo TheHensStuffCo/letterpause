@@ -14,6 +14,14 @@ msvcp140.dll, vcruntime140.dll, vcruntime140_1.dll
   by Microsoft. Distributed under the Microsoft Visual Studio license terms
   for redistributable files.
 
+Page reader (resources\reader)
+  tesseract-core-simd-lstm.js and .wasm from tesseract.js-core 7.0.0,
+  https://github.com/naptha/tesseract.js-core, and eng.traineddata from
+  @tesseract.js-data/eng 1.0.0 (Tesseract's own English data).
+  Apache License 2.0. Their parts and licenses are in
+  LICENSE-page-reader.txt.
+  letterpause-picture-helper.exe is part of Letterpause.
+
 AI model (downloaded by the person, not included)
   Qwen3-4B-Thinking-2507-Q4_K_M.gguf by Qwen,
   https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507, converted by Unsloth,

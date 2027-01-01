@@ -34,6 +34,13 @@
       <circle cx="24" cy="24" r="18"></circle>
       <path d="M14 25l7 7 14-15"></path>
     </symbol>
+    <symbol id="icon-scanner" viewBox="0 0 48 48">
+      <path d="M6 22h36v16H6zM10 22L36 8M12 32h24"></path>
+    </symbol>
+    <symbol id="icon-picture" viewBox="0 0 48 48">
+      <path d="M6 9h36v30H6zM6 33l11-11 9 9 6-6 10 10"></path>
+      <circle cx="32" cy="17" r="3"></circle>
+    </symbol>
     <symbol id="icon-warning" viewBox="0 0 48 48">
       <path d="M24 5l20 36H4z"></path>
       <path d="M24 18v11M24 34v2"></path>
@@ -55,6 +62,14 @@
           <svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg>
           <span>Paste a letter</span>
         </button>
+        <button id="scan-button" class="big-action" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-scanner"></use></svg>
+          <span>Import from scanner</span>
+        </button>
+        <button id="picture-button" class="big-action" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-picture"></use></svg>
+          <span>Select an image</span>
+        </button>
         <button id="open-button" class="big-action" type="button">
           <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
           <span>Open a file</span>
@@ -73,6 +88,16 @@
       </footer>
     </main>
 
+    <main id="paper-screen" class="screen paper-screen" hidden>
+      <h2 id="paper-title" class="screen-title" tabindex="-1">Your paper letter</h2>
+      <p id="paper-text" class="intro-text sentence" role="status" aria-live="polite"></p>
+      <div id="paper-scanners" class="paper-scanners" hidden></div>
+      <div class="screen-actions">
+        <button id="paper-again-button" class="control-button primary" type="button" hidden>Try again</button>
+        <button id="paper-cancel-button" class="control-button" type="button">Cancel</button>
+      </div>
+    </main>
+
     <main id="intro-screen" class="screen intro-screen" hidden>
       <h2 id="intro-title" class="screen-title">Your letter</h2>
       <p id="intro-text" class="intro-text sentence"></p>
@@ -86,6 +111,7 @@
       <div class="screen-actions">
         <button id="intro-read-button" class="control-button" type="button">Read it to me</button>
         <button id="intro-stop-button" class="control-button" type="button">Stop</button>
+        <button id="add-page-button" class="control-button" type="button" hidden>Add another page</button>
         <button id="intro-next-button" class="control-button primary" type="button">Next</button>
       </div>
     </main>
@@ -108,8 +134,13 @@
         <div class="part-scroll-wrap">
           <div id="part-scroll" class="part-scroll" tabindex="0">
             <div id="part-text" class="part-text sentence"></div>
+            <figure id="part-paper" class="part-paper" hidden>
+              <figcaption>On the paper</figcaption>
+              <div id="part-pictures"></div>
+            </figure>
           </div>
         </div>
+        <p id="part-check" class="part-check sentence" hidden></p>
         <p id="part-fraud" class="part-fraud sentence" hidden></p>
         <section id="part-help" class="part-help" aria-label="Help" hidden>
           <h2 class="help-title">Help</h2>

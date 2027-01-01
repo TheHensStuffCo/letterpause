@@ -12,7 +12,7 @@ Letterpause can show things in the wrong place or miss something. It cannot tell
 
 ## Install it
 
-1. Download `Letterpause-Setup-0.1.0-beta.1.exe` from the [GitHub Releases page](https://github.com/TheHensStuffCo/letterpause/releases).
+1. Download `Letterpause-Setup-0.1.0-beta.2.exe` from the [GitHub Releases page](https://github.com/TheHensStuffCo/letterpause/releases).
 2. Open it. It asks no questions, and Letterpause opens when it finishes.
 
 The app and installer are code-signed with a Certum open source certificate. Windows may still show a warning at first, because the app is new. The publisher shown there starts with "Open Source Developer". `SHA256SUMS.txt` is on the release page to check the download.
@@ -20,9 +20,17 @@ The app and installer are code-signed with a Certum open source certificate. Win
 ## Use it
 
 1. Copy a letter or message, then press **Paste a letter**. You can also open a `.txt` file or the example.
+   For a paper letter, put it in your scanner and press **Import from scanner**, or press **Select an image** for a JPG or PNG picture of it.
 2. Press **Next** to go through the letter. Press **Read it to me** to hear a part.
 3. Press **Keep this part** for anything you want to see again at the end.
 4. Answer the questions in **Could this be a trick?**
+
+## Paper letters
+
+- **Import from scanner** scans the page and opens the letter. It works with scanners that Windows can use. If it is not clear which one to use, it asks. A document feeder is read until it is empty. On a flat scanner, press **Add another page** for the next page.
+- **Select an image** opens one or more JPG or PNG pictures. Use a sharp picture of the whole page, flat and in good light.
+- Each part shows the same piece of the paper under the words. Words that may be wrong have a dashed line under them.
+- It can read a word or a number wrong, and it does not always notice. **Check every number and date on the paper.** It cannot read handwriting.
 
 ## The AI fraud check
 
@@ -38,7 +46,7 @@ It can be wrong. In our test with 140 letters it missed 4 of 70 scams and flagge
 
 ## Privacy
 
-- Your letters never leave your computer, and they are not saved.
+- Your letters never leave your computer, and they are not saved. A scan is a temporary file, deleted as soon as it is read. Your own pictures are only read, never changed or copied.
 - There are no accounts, no tracking, and no update checks.
 - The internet is used only to download the AI model from `huggingface.co`, after you press the button. Like any download, that shows the site your internet address.
 
@@ -78,8 +86,11 @@ Requires Windows 11, Node.js, and the project folder. In PowerShell:
 npm install --omit=optional
 npx --no install-electron
 npm run get:engine
+npm run get:reader
 npm start
 ```
+
+`npm run get:reader` puts the page reader into `vendor/reader`: two files and the English data from the pinned npm packages, checked with SHA-256, and a small helper program built from `helper\letterpause-picture-helper.cs` with the C# compiler that is part of Windows. Without it everything works except paper letters.
 
 `npm run get:engine` puts the AI engine into `vendor/engine`. It downloads two fixed files and checks their SHA-256. Without it everything works except the AI fraud check. `npm start` opens the desktop window.
 
@@ -91,11 +102,11 @@ npx --no install-electron
 npm run dist:win
 ```
 
-`npm run dist:win` makes an unsigned build at `dist\Letterpause-Setup-0.1.0-beta.1.exe`. It gets the AI engine first. The result is an x64 one-click installer for the current user. It does not need administrator rights, and it creates Start menu and desktop shortcuts.
+`npm run dist:win` makes an unsigned build at `dist\Letterpause-Setup-0.1.0-beta.2.exe`. It gets the AI engine and the page reader first. The result is an x64 one-click installer for the current user. It does not need administrator rights, and it creates Start menu and desktop shortcuts.
 
-The signed release is built locally into `dist-signed` with `scripts\electron-builder.signed.js`, which requires signing to succeed. `scripts\sign-release.ps1` checks the local certificate, builds the signed app, AI engine, uninstaller, and installer, verifies their signatures, and writes `SHA256SUMS.txt`.
+The signed release is built locally into `dist-signed` with `scripts\electron-builder.signed.js`, which requires signing to succeed. `scripts\sign-release.ps1` checks the local certificate, builds the signed app, AI engine, picture helper, uninstaller, and installer, verifies their signatures, and writes `SHA256SUMS.txt`.
 
-The AI engine is in `resources\engine`, with its licenses. `app.asar` contains only `src`, `package.json`, and `LICENSE`.
+The AI engine is in `resources\engine` and the page reader in `resources\reader`, with their licenses. `app.asar` contains only `src`, `package.json`, and `LICENSE`.
 
 The installer and uninstaller delete only the unused updater copy at `%LOCALAPPDATA%\letterpause-updater\installer.exe`, and remove that folder only when it is empty. Uninstalling also removes the AI model. Installing a newer version keeps the model.
 
@@ -106,13 +117,14 @@ The installer and uninstaller delete only the unused updater copy at `%LOCALAPPD
 - With **AI fraud check (beta)** off, the app makes no connection of any kind and works offline. The app's window blocks all network requests and runs the Electron session offline; only local `file://` pages are allowed.
 - With **AI fraud check (beta)** on, the main process gives the whole letter to the AI engine, a second program that comes with Letterpause. The engine listens only on 127.0.0.1, on a free port, and answers only requests that carry a random key made for that start. It runs in offline mode, without its web page and without logs. It starts with the first letter, uses the graphics chip if it can and the processor if not, and stops when the setting is turned off or Letterpause closes, also after a crash. While it runs it uses about 4 to 5 GB of memory.
 - The AI model is stored in `%LOCALAPPDATA%\Letterpause\models`. **Remove the AI model** in Settings deletes it.
-- The letter is never saved or logged, and the AI reply and result are never saved or logged. Only settings, including the AI fraud check choice, and the AI model are written to disk.
+- The letter is never saved or logged, and the AI reply and result are never saved or logged. Only settings, including the AI fraud check choice, and the AI model stay on disk. While a page is scanned, the picture is in a folder named `letterpause-scan-…` in the Windows temporary folder. The folder is deleted when the page has been read, when scanning is cancelled, or, after a crash, when Letterpause next starts. The pictures of the pages are then kept in memory until the next letter or **Start over**.
 - The window uses context isolation, sandbox, Node off, a strict content security policy, sender checks on every IPC call, and blocked navigation, new windows, downloads, and permission requests. The spellchecker is off.
 - Letter text is displayed as plain text, never HTML. The letter's own words are kept unchanged.
 
 ### Limits
 
-- Files: plain `.txt` files only. PDFs, scans, photos, Word files, other languages, reply letters, calendar reminders, and saved letters are not in this version.
+- Files: plain `.txt` files, and JPG or PNG pictures of a printed page in English. PDFs, handwriting, Word files, other languages, reply letters, calendar reminders, and saved letters are not in this version.
+- Paper letters: the page is read by Tesseract, in its own process, and a second time by the reader that is part of Windows. A word is marked when Tesseract was unsure or when the two do not agree on a number. Both can make the same mistake, so an unmarked word can still be wrong. A page that is turned or upside down is put right. A page that cannot be read well enough is refused.
 - Size: up to 10 pages, 20,000 characters, and 25 MB. Longer input is refused with a message.
 - Dates get help only in four full forms with a four-digit year from 2000 to 2099: January 5, 2027; 5 January 2027; 1/5/2027; or 2027-01-05. Two-digit years, missing years, dotted numbers and ranges get no date help. Missing-year forms such as January 5 and 12/31 and two-digit-year forms such as 1/31/27 get a Date or time mark only.
 - This app is not legal, medical or financial advice, and it cannot tell if a letter is real. The optional AI fraud check can be wrong: it misses some scams and flags some real letters. The final screen says: “Check this with someone you trust before you pay, sign or send anything. I can't tell if a letter is real.”
@@ -136,6 +148,7 @@ npm run explain -- <file> --today YYYY-MM-DD
 - App license: **AGPL-3.0-only** (see `LICENSE`).
 - Runtime package: **pdfjs-dist 6.5.438** — Apache-2.0. Its optional `@napi-rs/canvas` dependency is not installed or used. PDF reading is off, so the installer does not include this package.
 - AI engine: `llama-server` from llama.cpp, build b13874 — MIT. Its notices, and those for the other files beside it, are in `third-party` and are copied into `vendor/engine`.
+- Page reader: **tesseract.js-core 7.0.0** and **@tesseract.js-data/eng 1.0.0**, which hold Tesseract and its English data — Apache-2.0. The licenses of the libraries inside it are in `third-party\LICENSE-page-reader.txt`.
 - AI model: `Qwen3-4B-Thinking-2507-Q4_K_M.gguf`, made by Qwen and converted by Unsloth — Apache-2.0. It is downloaded by the person, not shipped with the app.
 - **Electron 45.8.2** — MIT. Its license and Chromium's are installed beside the app.
 - Build package: **electron-builder 26.18.0** — MIT. It is not part of the app.

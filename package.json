@@ -1,6 +1,6 @@
 {
   "name": "letterpause",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "private": true,
   "license": "AGPL-3.0-only",
   "description": "Letterpause: shows a letter in its own words, one part at a time, and reads it aloud only when asked.",
@@ -14,14 +14,17 @@
     "test": "node --test",
     "explain": "node scripts/explain.js",
     "get:engine": "node scripts/get-engine.js",
-    "dist:win": "node scripts/get-engine.js && electron-builder --win --publish never"
+    "get:reader": "node scripts/get-reader.js",
+    "dist:win": "node scripts/get-engine.js && node scripts/get-reader.js && electron-builder --win --publish never"
   },
   "dependencies": {
     "pdfjs-dist": "6.5.438"
   },
   "devDependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
     "electron": "45.8.2",
-    "electron-builder": "26.18.0"
+    "electron-builder": "26.18.0",
+    "tesseract.js-core": "7.0.0"
   },
   "build": {
     "appId": "HensStuffCo.Letterpause",
@@ -44,6 +47,10 @@
       {
         "from": "vendor/engine",
         "to": "engine"
+      },
+      {
+        "from": "vendor/reader",
+        "to": "reader"
       }
     ],
     "win": {
@@ -65,7 +72,7 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Letterpause",
-      "uninstallDisplayName": "Letterpause 0.1.0-beta.1",
+      "uninstallDisplayName": "Letterpause 0.1.0-beta.2",
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true
     }

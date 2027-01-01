@@ -7,6 +7,16 @@ contextBridge.exposeInMainWorld('wita', Object.freeze({
   readClipboard: () => ipcRenderer.invoke('letter:read-clipboard'),
   openFile: () => ipcRenderer.invoke('letter:open-file'),
   runExample: () => ipcRenderer.invoke('letter:example'),
+  scanLetter: (add, scannerId, ask) => ipcRenderer.invoke('paper:scan', add, scannerId, ask),
+  openPictures: (add) => ipcRenderer.invoke('paper:open-pictures', add),
+  cancelPaper: () => ipcRenderer.invoke('paper:cancel'),
+  getPartPictures: (number) => ipcRenderer.invoke('paper:part-pictures', number),
+  onPaperProgress: (callback) => {
+    if (typeof callback !== 'function') return () => {};
+    const listener = (_event, progress) => callback(progress);
+    ipcRenderer.on('paper:progress', listener);
+    return () => ipcRenderer.removeListener('paper:progress', listener);
+  },
   clearLetter: () => ipcRenderer.invoke('letter:clear'),
   getSettings: () => ipcRenderer.invoke('settings:get'),
   saveSettings: (patch) => ipcRenderer.invoke('settings:save', patch),
