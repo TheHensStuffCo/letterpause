@@ -27,7 +27,7 @@ The app and installer are code-signed with a Certum open source certificate. Win
 
 ## Paper letters
 
-- **Import from scanner** scans the page and opens the letter. It works with scanners that Windows can use. If it is not clear which one to use, it asks. A document feeder is read until it is empty. On a flat scanner, press **Add another page** for the next page.
+- **Import from scanner** scans the page and opens the letter. It is made for scanners that Windows can use (WIA), but it has not been tried with a real scanner yet. If it is not clear which one to use, it asks. A document feeder is read until it is empty. On a flat scanner, press **Add another page** for the next page.
 - **Select an image** opens one or more JPG or PNG pictures. Use a sharp picture of the whole page, flat and in good light.
 - Each part shows the same piece of the paper under the words. Words that may be wrong have a dashed line under them.
 - It can read a word or a number wrong, and it does not always notice. **Check every number and date on the paper.** It cannot read handwriting.
